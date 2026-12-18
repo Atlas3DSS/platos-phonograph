@@ -183,14 +183,21 @@ def main() -> int:
 
     switches = []
     for idx, row in enumerate(e01.get("per_17_named_trait_neurons", [])):
+        r_best_primary = max(
+            float(row.get("r_direct_ridge", 0.0)),
+            float(row.get("r_two_layernorm", 0.0)),
+            float(row.get("r_dualsum", 0.0)),
+        )
+        r_sw = float(row.get("r_dualweight_swiglu", 0.0))
         switches.append({
             "idx": idx + 1,
+            "id": str(row.get("id", f"L{row.get('layer', 0)}#{row.get('index', idx)}")),
             "trait": row.get("trait", "Switch"),
             "layer": int(row.get("layer", 0)),
-            "neuron": int(row.get("neuron", row.get("neuron_idx", idx))),
-            "r_linear": round(float(max(row.get("r_direct_ridge", 0.0), row.get("r_two_layernorm", 0.0))), 4),
-            "r_swiglu": round(float(row.get("r_dualweight_swiglu", 0.0)), 4),
-            "delta": round(float(row.get("delta_dual_minus_best_primary", 0.0)), 4),
+            "neuron": int(row["index"]),
+            "r_linear": round(r_best_primary, 4),
+            "r_swiglu": round(r_sw, 4),
+            "delta": round(float(row.get("delta_dual_minus_best_primary", r_sw - r_best_primary)), 4),
         })
 
     flashlight_data = {
@@ -215,18 +222,18 @@ def main() -> int:
         "sparse_switches_17": switches,
         "dense_l27_delta": 0.0087,
         "write_asymmetry": [
-            {"arm": "Unedited 1.7B Baseline", "bytes": 0, "edit400_wer": 0.0074, "dur_delta_s": 0.0, "rms_ratio": 1.0, "whisper_voiced_pct": None, "status": "BASELINE"},
-            {"arm": "Naive 3.45 MB Linear Steering", "bytes": 3450000, "edit400_wer": 0.0345, "dur_delta_s": 7.80, "rms_ratio": 3.45, "whisper_voiced_pct": None, "status": "BLOWUP"},
-            {"arm": "Arm C 61.4 KB SwiGLU Write Heads", "bytes": 61448, "edit400_wer": 0.0091, "dur_delta_s": 0.20, "rms_ratio": 0.973, "whisper_voiced_pct": 87.5, "status": "4/5 PASS; WHISPER FAIL"},
-            {"arm": "1980s Order-28 LPC Collar + Tok12Hz", "bytes": 112, "edit400_wer": 0.0000, "dur_delta_s": 0.0, "rms_ratio": 1.0, "whisper_voiced_pct": 0.0, "status": "ISOLATES TALKER PRIOR"},
+            {"arm": "Unedited 1.7B Baseline", "bytes": 0, "overall_wer": 0.0074, "max_family_wer": None, "dur_delta_s": 0.0, "rms_ratio": 1.0, "whisper_voiced_pct": None, "status": "BASELINE"},
+            {"arm": "Naive 3.45 MB Linear Steering", "bytes": 3453632, "overall_wer": 0.0345, "max_family_wer": 0.1360, "dur_delta_s": 7.80, "rms_ratio": 3.45, "whisper_voiced_pct": None, "status": "BLOWUP"},
+            {"arm": "Arm C 61.4 KB SwiGLU Write Heads", "bytes": 61448, "overall_wer": 0.0091, "max_family_wer": 0.0113, "dur_delta_s": 0.20, "rms_ratio": 0.973, "whisper_voiced_pct": 87.5, "status": "4/5 PASS; WHISPER FAIL"},
+            {"arm": "1980s Order-28 LPC Collar + Tok12Hz", "bytes": 112, "overall_wer": 0.0000, "max_family_wer": 0.0000, "dur_delta_s": 0.0, "rms_ratio": 1.0, "whisper_voiced_pct": 0.0, "status": "ISOLATES TALKER PRIOR"},
         ],
         "falsifications": [
-            {"test": "Talker 0.6B <-> 1.7B Residual Alignment", "score": 0.9238, "status": "PASS", "detail": "Same-modality speech talkers align tightly (+0.8884 / +0.9238)."},
-            {"test": "17/17 Sparse Speech Switches (SwiGLU Pullback)", "score": 0.9159, "status": "PASS", "detail": "8,200 B/neuron, 0 B donor weights; +0.3152 over best linear."},
-            {"test": "3-Family Rigid O(d) Voiced Prosody Mosaic", "score": 0.7248, "status": "PASS", "detail": "Simultaneous-GPA on nonsense eenah/zohzoh (0.00 text variance; p=0.0042)."},
-            {"test": "Voiceless F0=0 Seam (shfsh)", "score": 0.2105, "status": "FALSIFIED_SEAM", "detail": "Drops to p=0.1722 exactly where vocal-fold voicing disappears."},
-            {"test": "1-Hop Text LLM -> TTS (Qwen3.5-4B -> TTS)", "score": 0.1407, "status": "FALSIFIED", "detail": "+0.1225 / +0.1407 BOTH_NULL; cross-modal 1-hop alignment fails."},
-            {"test": "Global Text Manifolds M1/M4/M5/M6 (26,796 langs)", "score": 0.0519, "status": "FALSIFIED", "detail": "Failed across 6 banks; M3 PanPhon near-missed at p_holm=0.0519."},
+            {"test": "Talker 0.6B <-> 1.7B Residual Alignment", "metric": "r", "score": 0.9238, "status": "PASS", "detail": "Same-modality speech talkers align tightly (+0.8884 / +0.9238)."},
+            {"test": "17/17 Sparse Speech Switches (SwiGLU Pullback)", "metric": "r", "score": 0.9159, "status": "PASS", "detail": "8,200 B/neuron, 0 B donor weights; +0.3152 median lift over best primary linear."},
+            {"test": "3-Family Rigid O(d) Voiced Prosody Mosaic", "metric": "r", "score": 0.7248, "status": "PASS", "detail": "Simultaneous-GPA on nonsense eenah/zohzoh (0.00 text variance; p=0.0042)."},
+            {"test": "Voiceless F0=0 Seam (shfsh)", "metric": "r", "score": 0.2105, "status": "FALSIFIED_SEAM", "detail": "Drops to r=+0.2105 (p=0.1722) exactly where vocal-fold voicing disappears."},
+            {"test": "1-Hop Text LLM -> TTS (Qwen3.5-4B -> TTS)", "metric": "r", "score": 0.1407, "status": "FALSIFIED", "detail": "+0.1225 / +0.1407 BOTH_NULL; cross-modal 1-hop alignment fails."},
+            {"test": "Global Text Manifolds M1/M4/M5/M6 (26,796 langs)", "metric": "p_holm", "score": 0.0519, "status": "FALSIFIED", "detail": "M1/M4/M5/M6 failed across 6 banks; M3 PanPhon near-missed at p_holm=0.0519 (gate < 0.05)."},
         ],
     }
 

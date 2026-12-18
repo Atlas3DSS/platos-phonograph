@@ -90,12 +90,12 @@
     </figure>
 
     <h2 id="write">3. Write Asymmetry and the 1980s LPC Whisper Collar</h2>
-    <p>Reading a switch is symmetric; writing into a frozen talker is not. Pushing <code>3.45 MB</code> naive linear steering maps into frozen <code>1.7B</code> blew up <code>Edit400</code> duration by <code>+7.80 s</code> (<code>3.45x</code> RMS, overall WER <code>0.0345</code>, max clip WER <code>0.526</code>). Arm C's <code>61,448 B</code> (<code>61.4 KB</code>) FP16 SwiGLU write heads cut WER <code>12x</code> (<code>0.0091</code> vs unedited <code>0.0074</code>, <code>+0.20 s</code>, <code>0.973x</code> RMS, <code>4/5</code> native directions), yet still honestly failed <code>Whispering</code> at <code>87.5%</code> voiced.</p>
+    <p>Reading a switch is symmetric; writing into a frozen talker is not. Pushing <code>3,453,632 B</code> (<code>3.45 MB</code>) naive linear steering maps into frozen <code>1.7B</code> blew up <code>Edit400</code> duration by <code>+7.80 s</code> (<code>3.45x</code> RMS, overall WER <code>0.0345</code>, max-family WER <code>0.1360</code>, max clip WER <code>0.5263</code>). Arm C's <code>61,448 B</code> (<code>61.4 KB</code>) FP16 SwiGLU write heads cut overall WER <code>3.79x</code> (<code>0.0345 to 0.0091</code>, vs unedited <code>0.0074</code>) and cut max-family Edit400 WER <code>12.0x</code> (<code>0.1360 to 0.0113</code>, <code>+0.20 s</code>, <code>0.973x</code> RMS, <code>4/5</code> native directions), yet still honestly failed <code>Whispering</code> at <code>87.5%</code> voiced.</p>
     <p>Passing a classic <strong>1980s order-28 LPC whisper collar</strong> through <code>Qwen3-TTS-Tokenizer-12Hz</code> alone preserved <strong>0.0% voicing at 0.0 WER</strong>, proving the codec can represent pure whisper and isolating the write failure strictly to the talker LM's voiced prior.</p>
 
     <table class="lab-table" id="writeTable">
       <thead>
-        <tr><th>Arm / Mechanism</th><th>Payload</th><th>Edit400 WER</th><th>Duration Delta</th><th>RMS Ratio</th><th>Whisper Voiced</th><th>Verdict</th></tr>
+        <tr><th>Arm / Mechanism</th><th>Payload</th><th>Overall WER</th><th>Max-Family WER</th><th>Duration Delta</th><th>RMS Ratio</th><th>Whisper Voiced</th><th>Verdict</th></tr>
       </thead>
       <tbody></tbody>
     </table>
@@ -257,19 +257,19 @@
           const y = 48 + i * step;
           ctx.fillStyle = "#d5dcda";
           ctx.font = "11px ui-monospace, monospace";
-          ctx.fillText("L" + s.layer + " " + s.trait.slice(0, 20), 20, y + 12);
+          ctx.fillText(s.id + " " + s.trait.slice(0, 14), 16, y + 12);
           ctx.fillStyle = "#222629";
-          ctx.fillRect(235, y + 2, 540, 13);
+          ctx.fillRect(245, y + 2, 520, 13);
           ctx.fillStyle = "#626b70";
-          ctx.fillRect(235, y + 2, Math.max(2, s.r_linear * 540), 13);
+          ctx.fillRect(245, y + 2, Math.max(2, s.r_linear * 520), 13);
           ctx.fillStyle = "#82C232";
-          ctx.fillRect(235 + Math.max(2, s.r_linear * 540), y + 2, Math.max(2, (s.r_swiglu - s.r_linear) * 540), 13);
+          ctx.fillRect(245 + Math.max(2, s.r_linear * 520), y + 2, Math.max(2, (s.r_swiglu - s.r_linear) * 520), 13);
           ctx.fillStyle = "#f3f5f4";
-          ctx.fillText(s.r_linear.toFixed(2) + " -> " + s.r_swiglu.toFixed(2) + " (+" + s.delta.toFixed(2) + ")", 788, y + 12);
+          ctx.fillText(s.r_linear.toFixed(2) + " -> " + s.r_swiglu.toFixed(2) + " (+" + s.delta.toFixed(2) + ")", 778, y + 12);
         });
         const meanDelta = rows.reduce((a, b) => a + b.delta, 0) / rows.length;
         readout.innerHTML =
-          "<strong>Showing " + rows.length + " switches:</strong> Mean SwiGLU pullback lift over best linear = <strong>+" + meanDelta.toFixed(4) +
+          "<strong>Showing " + rows.length + " switches (real neuron IDs L#):</strong> Mean SwiGLU pullback lift over best primary linear (max of ridge, two-LN, dualsum) = <strong>+" + meanDelta.toFixed(4) +
           "</strong> (0 B donor weights kept; 8,200 B/neuron). Dense L27 control (304 units) differed by only <code>+" + denseDelta + "</code>.";
       }
       draw();
@@ -283,7 +283,8 @@
         tr.innerHTML =
           "<td><strong>" + r.arm + "</strong></td>" +
           "<td><code>" + r.bytes.toLocaleString() + " B</code></td>" +
-          "<td><code>" + r.edit400_wer.toFixed(4) + "</code></td>" +
+          "<td><code>" + r.overall_wer.toFixed(4) + "</code></td>" +
+          "<td><code>" + (r.max_family_wer === null ? "n/a" : r.max_family_wer.toFixed(4)) + "</code></td>" +
           "<td><code>+" + r.dur_delta_s.toFixed(2) + " s</code></td>" +
           "<td><code>" + r.rms_ratio.toFixed(3) + "x</code></td>" +
           "<td><code>" + (r.whisper_voiced_pct === null ? "n/a" : r.whisper_voiced_pct.toFixed(1) + "%") + "</code></td>" +
@@ -296,29 +297,88 @@
       const canvas = document.getElementById("falsCanvas");
       const ctx = canvas.getContext("2d");
       const readout = document.getElementById("falsReadout");
-      const W = canvas.width, H = canvas.height;
-      ctx.fillStyle = "#141718";
-      ctx.fillRect(0, 0, W, H);
-      ctx.fillStyle = "#82C232";
-      ctx.font = "bold 13.5px ui-monospace, monospace";
-      ctx.fillText("PRE-REGISTERED KILL GATES: MEASURED PASSES (LIME) VS FALSIFIED BOUNDARIES (CORAL)", 22, 30);
+      const rItems = items.filter(it => it.metric === "r");
+      const pItems = items.filter(it => it.metric !== "r");
+      let activeIdx = 0;
 
-      items.forEach((it, i) => {
-        const y = 58 + i * 44;
-        const pass = it.status === "PASS";
-        ctx.fillStyle = "#d5dcda";
-        ctx.font = "12px system-ui, sans-serif";
-        ctx.fillText(it.test, 22, y + 18);
-        ctx.fillStyle = "#222629";
-        ctx.fillRect(365, y + 4, 420, 22);
-        ctx.fillStyle = pass ? "#82C232" : "#ef7f75";
-        ctx.fillRect(365, y + 4, Math.max(10, it.score * 420), 22);
-        ctx.fillStyle = "#f3f5f4";
-        ctx.font = "bold 12px ui-monospace, monospace";
-        ctx.fillText(it.score.toFixed(4) + " · " + it.status, 798, y + 19);
-      });
-      readout.innerHTML =
-        "<strong>Honest Boundary:</strong> Voiced speech encoders and talkers align rigidly; voiceless <code>F0=0</code>, 1-hop <code>Text -&gt; TTS</code>, and global 26,796-language text manifolds falsify cleanly under pre-registered controls.";
+      function rowRects() {
+        const rects = [];
+        rItems.forEach((it, i) => rects.push({ y: 56 + i * 42, h: 30, item: it }));
+        pItems.forEach((it, i) => rects.push({ y: 286 + i * 40, h: 34, item: it }));
+        return rects;
+      }
+
+      function draw() {
+        const W = canvas.width, H = canvas.height;
+        ctx.fillStyle = "#141718";
+        ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = "#82C232";
+        ctx.font = "bold 13.5px ui-monospace, monospace";
+        ctx.fillText("CORRELATION r AXIS (0.0 TO 1.0): PASSES (LIME) VS FALSIFIED SEAMS (CORAL)", 22, 28);
+
+        const rects = rowRects();
+        rItems.forEach((it, i) => {
+          const y = 56 + i * 42;
+          const pass = it.status === "PASS";
+          const isAct = rects[i].item === items[activeIdx];
+          if (isAct) {
+            ctx.fillStyle = "rgba(130,194,50,0.08)";
+            ctx.fillRect(14, y - 4, W - 28, 34);
+          }
+          ctx.fillStyle = "#d5dcda";
+          ctx.font = "12px system-ui, sans-serif";
+          ctx.fillText(it.test, 22, y + 17);
+          ctx.fillStyle = "#222629";
+          ctx.fillRect(365, y + 3, 390, 20);
+          ctx.fillStyle = pass ? "#82C232" : "#ef7f75";
+          ctx.fillRect(365, y + 3, Math.max(10, it.score * 390), 20);
+          ctx.fillStyle = "#f3f5f4";
+          ctx.font = "bold 12px ui-monospace, monospace";
+          ctx.fillText("r = " + it.score.toFixed(4) + " · " + it.status, 768, y + 17);
+        });
+
+        // Separate non-r Holm p-value kill-gate band (explicitly NOT plotted on the r bar axis)
+        ctx.strokeStyle = "#363c41";
+        ctx.beginPath(); ctx.moveTo(22, 272); ctx.lineTo(W - 22, 272); ctx.stroke();
+        pItems.forEach((it, i) => {
+          const y = 286 + i * 40;
+          ctx.fillStyle = "rgba(239,127,117,0.12)";
+          ctx.fillRect(22, y, W - 44, 34);
+          ctx.strokeStyle = "#ef7f75";
+          ctx.strokeRect(22, y, W - 44, 34);
+          ctx.fillStyle = "#f3f5f4";
+          ctx.font = "bold 12px system-ui, sans-serif";
+          ctx.fillText(it.test, 34, y + 21);
+          ctx.fillStyle = "#ef7f75";
+          ctx.font = "bold 12px ui-monospace, monospace";
+          ctx.fillText("SEPARATE p_holm GATE: p_holm = " + it.score.toFixed(4) + " (gate < 0.05) · " + it.status, 480, y + 21);
+        });
+      }
+
+      function showDetail(it) {
+        readout.innerHTML =
+          "<strong>" + it.test + " (" + it.status + "):</strong> " +
+          (it.metric === "r" ? "<code>r = " + it.score.toFixed(4) + "</code> · " : "<code>p_holm = " + it.score.toFixed(4) + "</code> (separate Holm gate, not on r axis) · ") +
+          it.detail;
+      }
+
+      function pick(e) {
+        const rect = canvas.getBoundingClientRect();
+        const my = (e.clientY - rect.top) * (canvas.height / rect.height);
+        const rects = rowRects();
+        for (let i = 0; i < rects.length; i++) {
+          if (my >= rects[i].y - 4 && my <= rects[i].y + rects[i].h + 4) {
+            activeIdx = items.indexOf(rects[i].item);
+            showDetail(rects[i].item);
+            draw();
+            break;
+          }
+        }
+      }
+      canvas.addEventListener("pointermove", pick);
+      canvas.addEventListener("click", pick);
+      showDetail(items[0]);
+      draw();
     }
   })();
   </script>

@@ -274,10 +274,15 @@ def render_beat_2(t: float, phono: Dict[str, Any], flash: Dict[str, Any]) -> Ima
         d.text((78, y + 14), it["test"], fill=INK, font=F_H2)
         d.text((78, y + 48), it["detail"], fill=MUTED, font=F_MONO_SM)
         # Bar
-        bx, bw = 78, 920
+        bx, bw = 78, 860
         d.rectangle([bx, y + 78, bx + bw, y + 96], fill=CARD2)
-        d.rectangle([bx, y + 78, bx + max(12, int(it["score"] * bw * prog)), y + 96], fill=col)
-        d.text((1022, y + 70), f"{it['score']:.4f}  [{it['status']}]", fill=col, font=F_MONO_B)
+        if it.get("metric", "r") == "r":
+            d.rectangle([bx, y + 78, bx + max(12, int(it["score"] * bw * prog)), y + 96], fill=col)
+            d.text((960, y + 70), f"r = {it['score']:.4f}  [{it['status']}]", fill=col, font=F_MONO_B)
+        else:
+            d.rectangle([bx, y + 78, bx + bw, y + 96], fill=(64, 34, 34), outline=CORAL, width=2)
+            d.text((bx + 14, y + 77), f"SEPARATE HOLM GATE (NOT ON r AXIS): p_holm = {it['score']:.4f} (gate < 0.05)", fill=CORAL, font=F_MONO_SM)
+            d.text((960, y + 70), f"p_holm={it['score']:.4f} [{it['status']}]", fill=col, font=F_MONO_B)
     return im
 
 
@@ -298,7 +303,7 @@ def render_beat_3(t: float, phono: Dict[str, Any], flash: Dict[str, Any]) -> Ima
     switches = flash["sparse_switches_17"]
     for i, s in enumerate(switches):
         y = 240 + i * 42
-        d.text((76, y + 6), f"L{s['layer']} {s['trait'][:17]:17s}", fill=MUTED, font=F_MONO_SM)
+        d.text((76, y + 6), f"{s['id']:8s} {s['trait'][:13]:13s}", fill=MUTED, font=F_MONO_SM)
         bx, bw = 315, 360
         d.rectangle([bx, y + 8, bx + bw, y + 26], fill=CARD)
         lin_w = max(3, int(s["r_linear"] * bw))
@@ -316,7 +321,8 @@ def render_beat_3(t: float, phono: Dict[str, Any], flash: Dict[str, Any]) -> Ima
         c = wcols[i]
         d.rounded_rectangle([882, y, W - 78, y + 156], radius=10, fill=CARD2, outline=c, width=2)
         d.text((902, y + 14), r["arm"], fill=c, font=F_MONO_B)
-        d.text((902, y + 48), f"Payload: {r['bytes']:,} B   |   WER: {r['edit400_wer']:.4f}", fill=INK, font=F_MONO_SM)
+        mf = "n/a" if r.get("max_family_wer") is None else f"{r['max_family_wer']:.4f}"
+        d.text((902, y + 48), f"{r['bytes']:,} B | overall={r['overall_wer']:.4f} | maxFam={mf}", fill=INK, font=F_MONO_SM)
         d.text((902, y + 78), f"Dur delta: +{r['dur_delta_s']:.2f}s   |   RMS: {r['rms_ratio']:.3f}x", fill=MUTED, font=F_MONO_SM)
         wv = "n/a" if r["whisper_voiced_pct"] is None else f"{r['whisper_voiced_pct']:.1f}% voiced"
         d.text((902, y + 110), f"Whisper: {wv}   |   {r['status']}", fill=c, font=F_MONO_SM)

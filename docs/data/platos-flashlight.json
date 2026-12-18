@@ -27,153 +27,170 @@
   "sparse_switches_17": [
     {
       "idx": 1,
+      "id": "L26#281",
       "trait": "Laughing while talking",
       "layer": 26,
-      "neuron": 0,
+      "neuron": 281,
       "r_linear": 0.4797,
       "r_swiglu": 0.9464,
       "delta": 0.4667
     },
     {
       "idx": 2,
+      "id": "L24#837",
       "trait": "Laughing while talking",
       "layer": 24,
-      "neuron": 1,
+      "neuron": 837,
       "r_linear": 0.5001,
       "r_swiglu": 0.868,
       "delta": 0.368
     },
     {
       "idx": 3,
+      "id": "L26#2805",
       "trait": "Laughing while talking",
       "layer": 26,
-      "neuron": 2,
+      "neuron": 2805,
       "r_linear": 0.1096,
       "r_swiglu": 0.9275,
       "delta": 0.8179
     },
     {
       "idx": 4,
+      "id": "L25#2430",
       "trait": "Laughing while talking",
       "layer": 25,
-      "neuron": 3,
+      "neuron": 2430,
       "r_linear": 0.3132,
       "r_swiglu": 0.9204,
       "delta": 0.6072
     },
     {
       "idx": 5,
+      "id": "L17#1652",
       "trait": "Laughing while talking",
       "layer": 17,
-      "neuron": 4,
-      "r_linear": 0.8017,
+      "neuron": 1652,
+      "r_linear": 0.8306,
       "r_swiglu": 0.8433,
       "delta": 0.0127
     },
     {
       "idx": 6,
+      "id": "L22#555",
       "trait": "Someone else joins in",
       "layer": 22,
-      "neuron": 5,
+      "neuron": 555,
       "r_linear": 0.8687,
       "r_swiglu": 0.9024,
       "delta": 0.0337
     },
     {
       "idx": 7,
+      "id": "L23#1430",
       "trait": "Someone else joins in",
       "layer": 23,
-      "neuron": 6,
+      "neuron": 1430,
       "r_linear": 0.4204,
       "r_swiglu": 0.8784,
       "delta": 0.4579
     },
     {
       "idx": 8,
+      "id": "L22#142",
       "trait": "Someone else joins in",
       "layer": 22,
-      "neuron": 7,
+      "neuron": 142,
       "r_linear": 0.4105,
       "r_swiglu": 0.8826,
       "delta": 0.4722
     },
     {
       "idx": 9,
+      "id": "L24#527",
       "trait": "Someone else joins in",
       "layer": 24,
-      "neuron": 8,
+      "neuron": 527,
       "r_linear": 0.6637,
       "r_swiglu": 0.9159,
       "delta": 0.2522
     },
     {
       "idx": 10,
+      "id": "L21#175",
       "trait": "Someone else joins in",
       "layer": 21,
-      "neuron": 9,
+      "neuron": 175,
       "r_linear": 0.7658,
       "r_swiglu": 0.9396,
       "delta": 0.1738
     },
     {
       "idx": 11,
+      "id": "L26#673",
       "trait": "Whispering",
       "layer": 26,
-      "neuron": 10,
-      "r_linear": 0.6007,
+      "neuron": 673,
+      "r_linear": 0.7618,
       "r_swiglu": 0.9288,
       "delta": 0.1671
     },
     {
       "idx": 12,
+      "id": "L26#1854",
       "trait": "Whispering",
       "layer": 26,
-      "neuron": 11,
+      "neuron": 1854,
       "r_linear": 0.0843,
       "r_swiglu": 0.92,
       "delta": 0.8358
     },
     {
       "idx": 13,
+      "id": "L24#1485",
       "trait": "Whispering",
       "layer": 24,
-      "neuron": 12,
+      "neuron": 1485,
       "r_linear": 0.5134,
       "r_swiglu": 0.8754,
       "delta": 0.362
     },
     {
       "idx": 14,
+      "id": "L24#1501",
       "trait": "Whispering",
       "layer": 24,
-      "neuron": 13,
+      "neuron": 1501,
       "r_linear": 0.6598,
       "r_swiglu": 0.9143,
       "delta": 0.2544
     },
     {
       "idx": 15,
+      "id": "L21#1474",
       "trait": "Natural pauses",
       "layer": 21,
-      "neuron": 14,
+      "neuron": 1474,
       "r_linear": 0.7282,
       "r_swiglu": 0.9425,
       "delta": 0.2143
     },
     {
       "idx": 16,
+      "id": "L20#1712",
       "trait": "Natural pauses",
       "layer": 20,
-      "neuron": 15,
+      "neuron": 1712,
       "r_linear": 0.6792,
       "r_swiglu": 0.9134,
       "delta": 0.2342
     },
     {
       "idx": 17,
+      "id": "L23#1075",
       "trait": "Natural pauses",
       "layer": 23,
-      "neuron": 16,
+      "neuron": 1075,
       "r_linear": 0.6249,
       "r_swiglu": 0.9312,
       "delta": 0.3062
@@ -184,7 +201,8 @@
     {
       "arm": "Unedited 1.7B Baseline",
       "bytes": 0,
-      "edit400_wer": 0.0074,
+      "overall_wer": 0.0074,
+      "max_family_wer": null,
       "dur_delta_s": 0.0,
       "rms_ratio": 1.0,
       "whisper_voiced_pct": null,
@@ -192,8 +210,9 @@
     },
     {
       "arm": "Naive 3.45 MB Linear Steering",
-      "bytes": 3450000,
-      "edit400_wer": 0.0345,
+      "bytes": 3453632,
+      "overall_wer": 0.0345,
+      "max_family_wer": 0.136,
       "dur_delta_s": 7.8,
       "rms_ratio": 3.45,
       "whisper_voiced_pct": null,
@@ -202,7 +221,8 @@
     {
       "arm": "Arm C 61.4 KB SwiGLU Write Heads",
       "bytes": 61448,
-      "edit400_wer": 0.0091,
+      "overall_wer": 0.0091,
+      "max_family_wer": 0.0113,
       "dur_delta_s": 0.2,
       "rms_ratio": 0.973,
       "whisper_voiced_pct": 87.5,
@@ -211,7 +231,8 @@
     {
       "arm": "1980s Order-28 LPC Collar + Tok12Hz",
       "bytes": 112,
-      "edit400_wer": 0.0,
+      "overall_wer": 0.0,
+      "max_family_wer": 0.0,
       "dur_delta_s": 0.0,
       "rms_ratio": 1.0,
       "whisper_voiced_pct": 0.0,
@@ -221,39 +242,45 @@
   "falsifications": [
     {
       "test": "Talker 0.6B <-> 1.7B Residual Alignment",
+      "metric": "r",
       "score": 0.9238,
       "status": "PASS",
       "detail": "Same-modality speech talkers align tightly (+0.8884 / +0.9238)."
     },
     {
       "test": "17/17 Sparse Speech Switches (SwiGLU Pullback)",
+      "metric": "r",
       "score": 0.9159,
       "status": "PASS",
-      "detail": "8,200 B/neuron, 0 B donor weights; +0.3152 over best linear."
+      "detail": "8,200 B/neuron, 0 B donor weights; +0.3152 median lift over best primary linear."
     },
     {
       "test": "3-Family Rigid O(d) Voiced Prosody Mosaic",
+      "metric": "r",
       "score": 0.7248,
       "status": "PASS",
       "detail": "Simultaneous-GPA on nonsense eenah/zohzoh (0.00 text variance; p=0.0042)."
     },
     {
       "test": "Voiceless F0=0 Seam (shfsh)",
+      "metric": "r",
       "score": 0.2105,
       "status": "FALSIFIED_SEAM",
-      "detail": "Drops to p=0.1722 exactly where vocal-fold voicing disappears."
+      "detail": "Drops to r=+0.2105 (p=0.1722) exactly where vocal-fold voicing disappears."
     },
     {
       "test": "1-Hop Text LLM -> TTS (Qwen3.5-4B -> TTS)",
+      "metric": "r",
       "score": 0.1407,
       "status": "FALSIFIED",
       "detail": "+0.1225 / +0.1407 BOTH_NULL; cross-modal 1-hop alignment fails."
     },
     {
       "test": "Global Text Manifolds M1/M4/M5/M6 (26,796 langs)",
+      "metric": "p_holm",
       "score": 0.0519,
       "status": "FALSIFIED",
-      "detail": "Failed across 6 banks; M3 PanPhon near-missed at p_holm=0.0519."
+      "detail": "M1/M4/M5/M6 failed across 6 banks; M3 PanPhon near-missed at p_holm=0.0519 (gate < 0.05)."
     }
   ]
 }
