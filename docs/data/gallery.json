@@ -1,6 +1,6 @@
 {
   "schema_version": "platos_phonograph_gallery_v1",
-  "updated_utc": "2026-12-18T20:22:14Z",
+  "updated_utc": "2026-12-18T20:52:35Z",
   "mandatory_label": "SYNTHETIC AND PLAUSIBLE ONLY (NOT A HISTORICAL RECORDING)",
   "license_notice": "All YuE2-3B sung audio and H3 cinema items stream from the strictly isolated CC BY-NC 4.0 showcase repository (Atlas3DSS/ancient-fable-songs-and-yue2-ledger-rft) attributing m-a-p/YuE2-3B and m-a-p/YuE2-Vae. Zero CC BY-NC media bytes are stored inside Apache-2.0 repositories.",
   "items": [
@@ -307,6 +307,78 @@
       "license": "CC BY-NC 4.0",
       "media_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track29_bengali_charyapada_song/bengali_charyapada_natural_end.mp3",
       "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track29_bengali_charyapada_song/index.html"
+    },
+    {
+      "id": "song_w28_08_classical_persian_shahnameh_hafez",
+      "kind": "audio",
+      "category": "Ancient World Archive",
+      "title": "Ferdowsi Shahnameh Prologue & Hafez Ghazal 1 (Classical Persian, c. 1000 to 1370 CE)",
+      "era": "Classical New Persian (Tus & Shiraz, Ghaznavid to Muzaffarid Era) · Track 28 Wave 2",
+      "duration": "3:07",
+      "meta": "Verified-Ledger Best-of-3 winner (97.18/100, 0 clipped). Atomic instruments: Persian oblique ney reed flute (air_jet_flute), bowed kamancheh spike fiddle (bowed_string), plucked Persian setar & daf frame drum (plucked_and_struck).",
+      "license": "CC BY-NC 4.0",
+      "media_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/mp3/w28_08_classical_persian_shahnameh_hafez.mp3",
+      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/index.html#w28_08_classical_persian_shahnameh_hafez"
+    },
+    {
+      "id": "song_w28_09_andalusian_arabic_lamma_bada",
+      "kind": "audio",
+      "category": "Ancient World Archive",
+      "title": "Lamma Bada Yatathanna (Classical Andalusian Arabic Muwashshah, c. 1100 to 1300 CE)",
+      "era": "Al-Andalus Classical Arabic Muwashshah (Cordoba & Granada Tradition, Sama'i Thaqil) · Track 28 Wave 2",
+      "duration": "2:21",
+      "meta": "Verified-Ledger Best-of-3 winner (50.62/100, 0 clipped). Atomic instruments: Arabian fretless wooden oud (plucked_string), Andalusian nay cane flute (air_jet_flute), plucked qanun zither & riq tambourine (plucked_and_struck).",
+      "license": "CC BY-NC 4.0",
+      "media_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/mp3/w28_09_andalusian_arabic_lamma_bada.mp3",
+      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/index.html#w28_09_andalusian_arabic_lamma_bada"
+    },
+    {
+      "id": "song_w28_10_classical_armenian_vahagn_grabar",
+      "kind": "audio",
+      "category": "Ancient World Archive",
+      "title": "Song of the Birth of Vahagn (Classical Armenian Grabar, Movses Khorenatsi c. 450 CE)",
+      "era": "Pre-Christian Oral Epic Preserved in 5th-Century Classical Armenian (Grabar) · Track 28 Wave 2",
+      "duration": "2:30",
+      "meta": "Verified-Ledger Best-of-3 winner (97.65/100, 0 clipped). Atomic instruments: apricot-wood double-reed duduk (double_reed), Armenian plucked kanon zither (plucked_string), double-headed wooden dhol drum (struck_membrane).",
+      "license": "CC BY-NC 4.0",
+      "media_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/mp3/w28_10_classical_armenian_vahagn_grabar.mp3",
+      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/index.html#w28_10_classical_armenian_vahagn_grabar"
+    },
+    {
+      "id": "song_w28_11_heian_japanese_kokinshu_gagaku",
+      "kind": "audio",
+      "category": "Ancient World Archive",
+      "title": "Kokinshu Waka & Iroha Uta (Heian Classical Japanese Gagaku Setting, c. 905 to 1079 CE)",
+      "era": "Heian Court Classical Japanese (Kokin Wakashu & Iroha Pangram Poem) · Track 28 Wave 2",
+      "duration": "3:35",
+      "meta": "Verified-Ledger Best-of-3 winner (33.09/100, 0 clipped). Atomic instruments: bamboo ryuteki transverse flute (air_jet_flute), 17-pipe sho bamboo mouth organ (free_reed), 4-string gagaku biwa lute & kakko drum (plucked_and_struck).",
+      "license": "CC BY-NC 4.0",
+      "media_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/mp3/w28_11_heian_japanese_kokinshu_gagaku.mp3",
+      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/index.html#w28_11_heian_japanese_kokinshu_gagaku"
+    },
+    {
+      "id": "song_w28_12_old_welsh_y_gododdin_aneirin",
+      "kind": "audio",
+      "category": "Ancient World Archive",
+      "title": "Y Gododdin of Aneirin: Gwyr a Aeth Gatraeth (Early Old Welsh, c. 600 CE)",
+      "era": "Early Old Welsh / Hen Gymraeg (Book of Aneirin, Cardiff MS 2.81) · Track 28 Wave 2",
+      "duration": "2:41",
+      "meta": "Verified-Ledger Best-of-3 winner (75.05/100, 0 clipped). Atomic instruments: 6-string bowed Welsh crwth lyre (bowed_string), single-reed Welsh pibgorn hornpipe (single_reed), Celtic horsehair telyn harp & bronze carnyx horn (plucked_and_lip_reed).",
+      "license": "CC BY-NC 4.0",
+      "media_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/mp3/w28_12_old_welsh_y_gododdin_aneirin.mp3",
+      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/index.html#w28_12_old_welsh_y_gododdin_aneirin"
+    },
+    {
+      "id": "song_w28_13_medieval_latin_carmina_burana_codex",
+      "kind": "audio",
+      "category": "Ancient World Archive",
+      "title": "Codex Buranus: Veris Leta Facies & O Fortuna (Medieval Latin, c. 1230 CE, Period Modal Setting)",
+      "era": "13th-Century Bavarian-Tyrolean Goliardic Latin (Codex Buranus, Public Domain Text, Non-Orff Period Setting) · Track 28 Wave 2",
+      "duration": "3:39",
+      "meta": "Verified-Ledger Best-of-3 winner (86.63/100, 0 clipped). Atomic instruments: wooden medieval double-reed shawm (double_reed), bowed wheel-fiddle / vielle (bowed_string), boxwood recorder & nakers kettledrums (air_jet_and_struck).",
+      "license": "CC BY-NC 4.0",
+      "media_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/mp3/w28_13_medieval_latin_carmina_burana_codex.mp3",
+      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/index.html#w28_13_medieval_latin_carmina_burana_codex"
     }
   ]
 }
