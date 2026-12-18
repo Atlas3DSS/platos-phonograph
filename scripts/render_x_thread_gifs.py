@@ -71,15 +71,36 @@ def load_font(size: int, mono: bool = False, bold: bool = False) -> ImageFont.Fr
     return ImageFont.load_default()
 
 
-F_KICKER = load_font(20, mono=True, bold=True)
-F_TITLE = load_font(44, mono=False, bold=True)
-F_SUB = load_font(24, mono=False, bold=False)
-F_H2 = load_font(24, mono=True, bold=True)
-F_BODY = load_font(22, mono=False, bold=False)
-F_MONO = load_font(20, mono=True, bold=False)
-F_MONO_B = load_font(20, mono=True, bold=True)
-F_MONO_SM = load_font(17, mono=True, bold=False)
-F_BIG = load_font(40, mono=True, bold=True)
+F_KICKER = load_font(19, mono=True, bold=True)
+F_TITLE = load_font(34, mono=False, bold=True)
+F_SUB = load_font(22, mono=False, bold=False)
+F_H2 = load_font(21, mono=True, bold=True)
+F_BODY = load_font(20, mono=False, bold=False)
+F_MONO = load_font(18, mono=True, bold=False)
+F_MONO_B = load_font(18, mono=True, bold=True)
+F_MONO_SM = load_font(15, mono=True, bold=False)
+F_BIG = load_font(38, mono=True, bold=True)
+
+
+def draw_fit_text(
+    draw: ImageDraw.ImageDraw,
+    xy: Tuple[float, float],
+    text: str,
+    max_w: int,
+    fill: Tuple[int, int, int],
+    base_size: int = 34,
+    mono: bool = False,
+    bold: bool = True,
+) -> None:
+    sz = base_size
+    while sz >= 13:
+        f = load_font(sz, mono=mono, bold=bold)
+        bbox = draw.textbbox((0, 0), text, font=f)
+        if (bbox[2] - bbox[0]) <= max_w:
+            draw.text(xy, text, fill=fill, font=f)
+            return
+        sz -= 2
+    draw.text(xy, text, fill=fill, font=load_font(13, mono=mono, bold=bold))
 
 
 def ease(x: float) -> float:
@@ -89,12 +110,12 @@ def ease(x: float) -> float:
 
 def draw_chrome(draw: ImageDraw.ImageDraw, beat_tag: str, title: str, subtitle: str, footer: str) -> None:
     draw.rectangle([0, 0, W, 6], fill=LIME)
-    draw.text((54, 28), f"ATLAS RESEARCH / MONKEY ALIGNMENT   |   {beat_tag}", fill=LIME, font=F_KICKER)
-    draw.text((54, 62), title, fill=INK, font=F_TITLE)
-    draw.text((54, 118), subtitle, fill=MUTED, font=F_SUB)
-    draw.line([(54, 158), (W - 54, 158)], fill=BORDER, width=2)
+    draw_fit_text(draw, (54, 26), f"ATLAS RESEARCH / MONKEY ALIGNMENT   |   {beat_tag}", W - 108, LIME, base_size=19, mono=True, bold=True)
+    draw_fit_text(draw, (54, 60), title, W - 108, INK, base_size=36, mono=False, bold=True)
+    draw_fit_text(draw, (54, 114), subtitle, W - 108, MUTED, base_size=22, mono=False, bold=False)
+    draw.line([(54, 154), (W - 54, 154)], fill=BORDER, width=2)
     draw.line([(54, H - 62), (W - 54, H - 62)], fill=BORDER, width=2)
-    draw.text((54, H - 46), footer, fill=MUTED, font=F_MONO_SM)
+    draw_fit_text(draw, (54, H - 44), footer, W - 108, MUTED, base_size=16, mono=True, bold=False)
 
 
 def draw_sphere(
@@ -483,9 +504,9 @@ def render_beat_7(t: float, phono: Dict[str, Any], flash: Dict[str, Any]) -> Ima
         x0 = 54 + i * 270
         act = (i == active_idx)
         d.rounded_rectangle([x0, 200, x0 + 252, 410], radius=12, fill=CARD if act else CARD2, outline=col if act else BORDER, width=4 if act else 2)
-        d.text((x0 + 18, 220), snum, fill=col, font=F_MONO_B)
-        d.text((x0 + 18, 258), stitle, fill=INK, font=F_H2)
-        d.text((x0 + 18, 308), smet, fill=MUTED, font=F_MONO_SM)
+        d.text((x0 + 16, 220), snum, fill=col, font=F_MONO_B)
+        draw_fit_text(d, (x0 + 16, 260), stitle, 222, INK, base_size=21, mono=True, bold=True)
+        draw_fit_text(d, (x0 + 16, 312), smet, 222, MUTED, base_size=15, mono=True, bold=False)
         if i < len(stages) - 1:
             d.line([(x0 + 252, 305), (x0 + 270, 305)], fill=LIME, width=4)
 
