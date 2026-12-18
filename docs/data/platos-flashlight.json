@@ -1,0 +1,259 @@
+{
+  "schema_version": "platos_flashlight_lab_data_v1",
+  "title": "Plato's Flashlight",
+  "license": "Apache-2.0",
+  "speech_mosaic_stage0": {
+    "models": [
+      "Whisper-small.en (L8)",
+      "WavLM-base-plus-sv",
+      "Qwen3-TTS-Tokenizer-12Hz (L8)"
+    ],
+    "text_llm_within_carrier_var": 0.0,
+    "unseen_carrier_r": 0.3312,
+    "unseen_carrier_p": 0.0042,
+    "unseen_seed_r": 0.8431,
+    "unseen_seed_p": 0.003,
+    "double_ood_r": 0.3392,
+    "double_ood_p": 0.0042,
+    "simultaneous_gpa_r": [
+      0.6423,
+      0.7248
+    ],
+    "contour_loo_pct": 100.0,
+    "max_orth_error": 5.52e-14,
+    "voiceless_f0_zero_seam_r": 0.2105,
+    "voiceless_f0_zero_seam_p": 0.1722
+  },
+  "sparse_switches_17": [
+    {
+      "idx": 1,
+      "trait": "Laughing while talking",
+      "layer": 26,
+      "neuron": 0,
+      "r_linear": 0.4797,
+      "r_swiglu": 0.9464,
+      "delta": 0.4667
+    },
+    {
+      "idx": 2,
+      "trait": "Laughing while talking",
+      "layer": 24,
+      "neuron": 1,
+      "r_linear": 0.5001,
+      "r_swiglu": 0.868,
+      "delta": 0.368
+    },
+    {
+      "idx": 3,
+      "trait": "Laughing while talking",
+      "layer": 26,
+      "neuron": 2,
+      "r_linear": 0.1096,
+      "r_swiglu": 0.9275,
+      "delta": 0.8179
+    },
+    {
+      "idx": 4,
+      "trait": "Laughing while talking",
+      "layer": 25,
+      "neuron": 3,
+      "r_linear": 0.3132,
+      "r_swiglu": 0.9204,
+      "delta": 0.6072
+    },
+    {
+      "idx": 5,
+      "trait": "Laughing while talking",
+      "layer": 17,
+      "neuron": 4,
+      "r_linear": 0.8017,
+      "r_swiglu": 0.8433,
+      "delta": 0.0127
+    },
+    {
+      "idx": 6,
+      "trait": "Someone else joins in",
+      "layer": 22,
+      "neuron": 5,
+      "r_linear": 0.8687,
+      "r_swiglu": 0.9024,
+      "delta": 0.0337
+    },
+    {
+      "idx": 7,
+      "trait": "Someone else joins in",
+      "layer": 23,
+      "neuron": 6,
+      "r_linear": 0.4204,
+      "r_swiglu": 0.8784,
+      "delta": 0.4579
+    },
+    {
+      "idx": 8,
+      "trait": "Someone else joins in",
+      "layer": 22,
+      "neuron": 7,
+      "r_linear": 0.4105,
+      "r_swiglu": 0.8826,
+      "delta": 0.4722
+    },
+    {
+      "idx": 9,
+      "trait": "Someone else joins in",
+      "layer": 24,
+      "neuron": 8,
+      "r_linear": 0.6637,
+      "r_swiglu": 0.9159,
+      "delta": 0.2522
+    },
+    {
+      "idx": 10,
+      "trait": "Someone else joins in",
+      "layer": 21,
+      "neuron": 9,
+      "r_linear": 0.7658,
+      "r_swiglu": 0.9396,
+      "delta": 0.1738
+    },
+    {
+      "idx": 11,
+      "trait": "Whispering",
+      "layer": 26,
+      "neuron": 10,
+      "r_linear": 0.6007,
+      "r_swiglu": 0.9288,
+      "delta": 0.1671
+    },
+    {
+      "idx": 12,
+      "trait": "Whispering",
+      "layer": 26,
+      "neuron": 11,
+      "r_linear": 0.0843,
+      "r_swiglu": 0.92,
+      "delta": 0.8358
+    },
+    {
+      "idx": 13,
+      "trait": "Whispering",
+      "layer": 24,
+      "neuron": 12,
+      "r_linear": 0.5134,
+      "r_swiglu": 0.8754,
+      "delta": 0.362
+    },
+    {
+      "idx": 14,
+      "trait": "Whispering",
+      "layer": 24,
+      "neuron": 13,
+      "r_linear": 0.6598,
+      "r_swiglu": 0.9143,
+      "delta": 0.2544
+    },
+    {
+      "idx": 15,
+      "trait": "Natural pauses",
+      "layer": 21,
+      "neuron": 14,
+      "r_linear": 0.7282,
+      "r_swiglu": 0.9425,
+      "delta": 0.2143
+    },
+    {
+      "idx": 16,
+      "trait": "Natural pauses",
+      "layer": 20,
+      "neuron": 15,
+      "r_linear": 0.6792,
+      "r_swiglu": 0.9134,
+      "delta": 0.2342
+    },
+    {
+      "idx": 17,
+      "trait": "Natural pauses",
+      "layer": 23,
+      "neuron": 16,
+      "r_linear": 0.6249,
+      "r_swiglu": 0.9312,
+      "delta": 0.3062
+    }
+  ],
+  "dense_l27_delta": 0.0087,
+  "write_asymmetry": [
+    {
+      "arm": "Unedited 1.7B Baseline",
+      "bytes": 0,
+      "edit400_wer": 0.0074,
+      "dur_delta_s": 0.0,
+      "rms_ratio": 1.0,
+      "whisper_voiced_pct": null,
+      "status": "BASELINE"
+    },
+    {
+      "arm": "Naive 3.45 MB Linear Steering",
+      "bytes": 3450000,
+      "edit400_wer": 0.0345,
+      "dur_delta_s": 7.8,
+      "rms_ratio": 3.45,
+      "whisper_voiced_pct": null,
+      "status": "BLOWUP"
+    },
+    {
+      "arm": "Arm C 61.4 KB SwiGLU Write Heads",
+      "bytes": 61448,
+      "edit400_wer": 0.0091,
+      "dur_delta_s": 0.2,
+      "rms_ratio": 0.973,
+      "whisper_voiced_pct": 87.5,
+      "status": "4/5 PASS; WHISPER FAIL"
+    },
+    {
+      "arm": "1980s Order-28 LPC Collar + Tok12Hz",
+      "bytes": 112,
+      "edit400_wer": 0.0,
+      "dur_delta_s": 0.0,
+      "rms_ratio": 1.0,
+      "whisper_voiced_pct": 0.0,
+      "status": "ISOLATES TALKER PRIOR"
+    }
+  ],
+  "falsifications": [
+    {
+      "test": "Talker 0.6B <-> 1.7B Residual Alignment",
+      "score": 0.9238,
+      "status": "PASS",
+      "detail": "Same-modality speech talkers align tightly (+0.8884 / +0.9238)."
+    },
+    {
+      "test": "17/17 Sparse Speech Switches (SwiGLU Pullback)",
+      "score": 0.9159,
+      "status": "PASS",
+      "detail": "8,200 B/neuron, 0 B donor weights; +0.3152 over best linear."
+    },
+    {
+      "test": "3-Family Rigid O(d) Voiced Prosody Mosaic",
+      "score": 0.7248,
+      "status": "PASS",
+      "detail": "Simultaneous-GPA on nonsense eenah/zohzoh (0.00 text variance; p=0.0042)."
+    },
+    {
+      "test": "Voiceless F0=0 Seam (shfsh)",
+      "score": 0.2105,
+      "status": "FALSIFIED_SEAM",
+      "detail": "Drops to p=0.1722 exactly where vocal-fold voicing disappears."
+    },
+    {
+      "test": "1-Hop Text LLM -> TTS (Qwen3.5-4B -> TTS)",
+      "score": 0.1407,
+      "status": "FALSIFIED",
+      "detail": "+0.1225 / +0.1407 BOTH_NULL; cross-modal 1-hop alignment fails."
+    },
+    {
+      "test": "Global Text Manifolds M1/M4/M5/M6 (26,796 langs)",
+      "score": 0.0519,
+      "status": "FALSIFIED",
+      "detail": "Failed across 6 banks; M3 PanPhon near-missed at p_holm=0.0519."
+    }
+  ]
+}

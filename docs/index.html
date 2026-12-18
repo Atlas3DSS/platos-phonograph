@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plato's Phonograph · Atlas Research &amp; Monkey Alignment</title>
+  <meta name="description" content="How frozen speech geometry scales across 102 living languages, 27 ancient and dialect reconstructions, blind epigraphic script probes, and Verified-Ledger song gating, with every null reported verbatim.">
+  <link rel="describedby" type="application/json" href="data/platos-phonograph.json" title="Machine-readable evidence for agents">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("ma-theme");
+        document.documentElement.dataset.theme = (t === "light" || t === "dark") ? t : "dark";
+      } catch (e) {
+        document.documentElement.dataset.theme = "dark";
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="lab.css">
+</head>
+<body>
+  <div class="site-strip">
+    <div class="site-strip__inner">
+      <a class="site-strip__brand" href="https://monkeyalignment.com/">Monkey Alignment · Atlas Research</a>
+      <nav class="site-strip__links" aria-label="Lab navigation">
+        <a href="./" aria-current="page">Plato's Phonograph</a>
+        <a href="flashlight/">Plato's Flashlight</a>
+        <a href="#sphere">102-Lang Sphere</a>
+        <a href="#scripts">Blind Scripts</a>
+        <a href="#music-gate">Music Gate</a>
+        <a href="#reproduce">Code &amp; Agents</a>
+        <button type="button" class="theme-btn" id="themeToggle">Theme: Dark</button>
+      </nav>
+    </div>
+  </div>
+
+  <article class="lab-article">
+    <p class="kicker">Atlas Research Interactive Lab · Companion to Plato's Flashlight</p>
+    <h1 class="lab-title">Plato's Phonograph</h1>
+    <p class="byline">Atlas 3D / Monkey Alignment · December 2026 · Code: Apache-2.0 · Linked YuE2-3B Audio: CC BY-NC 4.0</p>
+
+    <p class="lead">Audio reels alone do not explain where a reconstructed medieval Dutch fable, a zero-audio Alpine Livignasco folk song, a blind Etruscan script map, or a 4-minute Old English <em>Beowulf</em> film comes from. Plato's Phonograph traces the full five-stage path from frozen speech-model geometry to finished audio and cinema, publishing every failed gate beside every measured win.</p>
+
+    <div class="notice-box">
+      <strong>Mandatory Scientific Honesty Boundary:</strong> Every historical voice reconstruction, dialect hypothesis, and sung ballad linked from this lab is strictly <strong>SYNTHETIC AND PLAUSIBLE ONLY (NOT A HISTORICAL RECORDING)</strong>. Zero ancient musical notation survives for Old English, Etruscan, or Bronze Age Aegean scripts. Living speakers of living dialects and classical oral traditions are always the sole ground truth.
+    </div>
+
+    <div class="kpi-strip">
+      <div class="kpi-card">
+        <div class="kpi-val">102 langs</div>
+        <div class="kpi-lbl">Google FLEURS spherical atlas (14.817 deg within vs 15.073 deg cross)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">+16.24 pts</div>
+        <div class="kpi-lbl">Verified-Ledger Best-of-3 lift on gated ancient ballads (58.90 to 75.14)</div>
+      </div>
+      <div class="kpi-card warn">
+        <div class="kpi-val">-1.615 null</div>
+        <div class="kpi-lbl">Honest small-N (n=9) SFT-only YuE2 LoRA single-shot mean (5W/0T/3L)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">p = 0.001</div>
+        <div class="kpi-lbl">Blind Linear B Kober triplets (71.4%) &amp; Etruscan/Lemnian affinity</div>
+      </div>
+    </div>
+
+    <h2 id="sphere">1. 102 Human Languages on One Acoustic Sphere</h2>
+    <p>In <a href="flashlight/">Plato's Flashlight</a>, we verified that three independently trained speech model families share a rigid <code>O(d)</code> coordinate frame for voiced prosody even on nonsense syllables (<code>p = 0.0042</code>), and fail cleanly where pitch disappears (<code>F0 = 0</code>, <code>p = 0.1722</code>). Plato's Phonograph applies that measured acoustic geometry across <strong>102 living languages</strong> from Google FLEURS (<code>CC BY 4.0</code>).</p>
+    <p>Each dot below is one real language projected deterministically onto a 3D unit sphere from its measured acoustic biomarkers (<code>F0</code>, <code>F1</code>, <code>F2</code>, <code>F3</code>, spectral centroid, syllable modulation rate, geodesic distance to <code>en_us</code>, and cluster radius). Drag to rotate, filter by macro-family, or click any language to inspect its measured nearest neighbor and tangent geodesic arc.</p>
+
+    <figure class="lab-figure">
+      <div class="fig-canvas-wrap">
+        <canvas id="sphereCanvas" class="lab-canvas" width="960" height="540" aria-label="Interactive 3D sphere of 102 spoken FLEURS languages"></canvas>
+      </div>
+      <div class="controls-bar" id="familyFilters" role="group" aria-label="Filter language families"></div>
+      <div class="readout" id="sphereReadout">Loading 102 measured FLEURS languages...</div>
+      <figcaption><strong>Figure 1.</strong> Real measured 102-language FLEURS acoustic manifold (<code>world_102_atlas_summary.json</code>). Drag or use arrow keys to rotate. Click any dot to inspect its real biomarkers and geodesic nearest neighbor.</figcaption>
+    </figure>
+
+    <h2>2. Human Falsification Caught What Averages Hid (3/10 Dutch to Dual-Stream LoRA)</h2>
+    <p>Before synthesizing any extinct tongue or unrecorded dialect, Leave-One-Out (LOO) geodesic calibration verifies that the Riemannian Karcher mean (spherical barycenter) of living sisters sits closer to each held-out sister than to out-of-family controls (for example, Romance <code>8/8</code> improved, mean <code>+4.949 deg</code>).</p>
+    <p>Geodesic proximity alone is not enough for authentic rhythm. On Track 06 v1 (Middle Dutch <em>Van den vos Reynaerde</em>, c. 1260 CE), bare anchor interpolation scored <strong>3 out of 10</strong> from a native Dutch and Flemish listener: <em>"It talks like German, not Dutch. German is short, emphasis on words is smaller; Dutch sings more."</em></p>
+    <p>Adding a lightweight Apache-2.0 dual-stream LoRA (<a href="https://github.com/Atlas3DSS/open-voice-bank">open-voice-bank</a>) over the living sister cloud captures cadence and regional intonation while preserving zero clipping (<code>-14 LUFS</code>). Where a language has <strong>zero living descendants</strong> (Track 27 Etruscan, extinct non-Indo-European Tyrsenian family), genetic sister interpolation is explicitly disallowed: we instead test competing <strong>articulatory-typological</strong> anchor hypotheses (Archaic voiceless aspirates + initial stress <code>is_is + fi_fi + hy_am</code> vs Late spirantized areal contact <code>el_gr + hu_hu + it_it</code>) beside a Stock Italian TTS negative control.</p>
+
+    <h2 id="scripts">3. Blind Sublexical Script Geometry Without Audio</h2>
+    <p>Before touching undeciphered writing systems, we strip every phonetic value to opaque integers and test whether pure distributional transitions recover known phonological grids above a 1,000-seed permutation null. Toggle between the Bronze Age Aegean syllabary probe (Track 03) and the Etruscan/Lemnian Tyrsenian probe (Track 27) below.</p>
+
+    <figure class="lab-figure">
+      <div class="controls-bar" id="scriptTabs">
+        <button type="button" class="pill-btn active" data-tab="aegean">Track 03: Linear B / Cypriot / Linear A</button>
+        <button type="button" class="pill-btn" data-tab="tyrsenian">Track 27: Etruscan / Lemnian vs IE Controls</button>
+      </div>
+      <div class="fig-canvas-wrap">
+        <canvas id="scriptCanvas" class="lab-canvas" width="960" height="400" aria-label="Interactive blind script distributional geometry chart"></canvas>
+      </div>
+      <div class="readout" id="scriptReadout">Loading blind script probe statistics...</div>
+      <figcaption><strong>Figure 2.</strong> All values computed directly from public-domain epigraphic corpora on CPU with 1,000-seed permutation nulls (<code>scripts/reproduce_script_probes.py</code>). Linear A remains strictly bounded as <code>NOT_KNOWABLE_FROM_DISTRIBUTIONAL_MANIFOLD_ALONE</code>; Lemnian pure suffix confound (<code>p = 0.554</code> from Greek omicron <code>o</code> spelling) is plotted beside the internal 2..3-gram Tyrsenian signal (<code>p = 0.001</code>).</figcaption>
+    </figure>
+
+    <h2 id="music-gate">4. Verified-Ledger Music Gating vs Small-N SFT Null</h2>
+    <p>To sing ancient poetry (<em>Beowulf</em>, Tang and Liang dynasty verses, Vedic and Purana Sanskrit, Gujarati <em>haveli</em> bhajans, Alpine Livignasco folk proverbs, and Etruscan <em>Liber Linteus</em> ritual lines) using <code>YuE2-3B</code> (strictly isolated under <code>CC BY-NC 4.0</code>), we built a deterministic verifier (<code>verified_ledger_music.py</code>) checking 24-key Krumhansl-Schmuckler chroma correlation, octave-invariant onset BPM fidelity, ABC notation structure, vocal-band ratio, and zero clipped samples.</p>
+    <p><strong>What worked:</strong> Inference-time Best-of-3 selection across parallel seeds lifted mean quality across 12 ancient songs from <strong>58.90 to 70.18</strong> (<code>+11.28 pts</code>, and <strong>75.14</strong>, <code>+16.24 pts</code> on the 9 gated winners). <strong>What failed honestly:</strong> Training a small-N (<code>n = 9</code>) SFT-only autoregressive LoRA (<code>5.32 MB</code>, NAR frozen) yielded a <strong>single-shot mean null</strong> on 8 strict held-out songs (<code>63.842 to 62.227</code>, delta <code>-1.615</code>, <code>5W / 0T / 3L</code>; damped <code>0.35</code> scale dropped to <code>60.619</code>, <code>-3.224</code>). Small-N SFT without negative-contrast DPO/GRPO lacks contrast, while deterministic gating provides an immediate verified floor.</p>
+
+    <figure class="lab-figure">
+      <div class="controls-bar" id="musicTabs">
+        <button type="button" class="pill-btn active" data-mode="overview">Harvest Best-of-3 vs SFT Null Summary</button>
+        <button type="button" class="pill-btn" data-mode="pairs">8 Held-Out Stock vs LoRA Pairs</button>
+      </div>
+      <div class="fig-canvas-wrap">
+        <canvas id="musicCanvas" class="lab-canvas" width="960" height="410" aria-label="Verified-Ledger Music Gate Best-of-3 vs Small-N SFT A/B evaluation"></canvas>
+      </div>
+      <div class="readout" id="musicReadout">Loading Verified-Ledger Music Gate evaluation...</div>
+      <figcaption><strong>Figure 3.</strong> Exact measurements from <code>ab_eval_report.json</code>. Best-of-2 complementarity (Stock + LoRA 1.0) reaches <code>67.491 (+3.649)</code>, showing the adapter adds sample diversity even when single-shot mean is null.</figcaption>
+    </figure>
+
+    <h2>5. Decoupled Cinema &amp; Live Audio Showcases</h2>
+    <p>Long-form 1080p lip-synced historical cinema videos (such as the 4:05 Old English <em>Beowulf</em> ballad) initially hit a 7 GB cgroup OOM when loading the Video VAE inside the same process that sampled 22 Ref2VA shots (<code>~3.6 GB</code> retained RSS). Splitting rendering into <code>--phase sample-only</code> (persisting every shot latent) and a fresh <code>--phase decode-only</code> process dropped decode RSS to <strong>1.675 GB flat</strong> with mandatory contact-sheet visual QA.</p>
+
+    <div class="link-grid">
+      <a class="link-card" href="https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/beowulf_cinema/index.html">
+        <strong>Beowulf 4:05 Full H3 Cinema <span class="badge badge-nc">CC BY-NC</span></strong>
+        <span>22 lip-synced Ref2VA shots, 1080p master on HF, zero-horn Sutton Hoo visual QA.</span>
+      </a>
+      <a class="link-card" href="https://atlas3dss.github.io/ancient-script-and-voice-manifold-open-log/">
+        <strong>Ancient Script &amp; Voice Log (27 Tracks) <span class="badge badge-pass">Apache-2.0</span></strong>
+        <span>All spoken dead-language probes, Track 03 Linear A/B, Track 26 Livignasco, Track 27 Etruscan.</span>
+      </a>
+      <a class="link-card" href="https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/">
+        <strong>Ancient Fable Songs &amp; YuE2 A/B Pilot <span class="badge badge-nc">CC BY-NC</span></strong>
+        <span>Track 24 album, Track 25 Vedic hymns, Livignasco folk song, and 8 held-out A/B audio clips.</span>
+      </a>
+      <a class="link-card" href="https://github.com/Atlas3DSS/open-voice-bank">
+        <strong>Open Voice Bank <span class="badge badge-pass">Apache-2.0</span></strong>
+        <span>Free local voice preservation and code-level pronunciation control on Qwen3-TTS.</span>
+      </a>
+      <a class="link-card" href="flashlight/">
+        <strong>Plato's Flashlight Lab <span class="badge badge-pass">Apache-2.0</span></strong>
+        <span>Interactive 3-family O(d) speech mosaic, 17/17 SwiGLU switches, and global falsification wall.</span>
+      </a>
+      <a class="link-card" href="https://huggingface.co/datasets/Atlas3D/ancient-fable-songs-and-yue2-ledger-rft">
+        <strong>Hugging Face 1080p Masters <span class="badge badge-nc">CC BY-NC</span></strong>
+        <span>Full 48 kHz WAVs, 1080p YouTube masters, and SHA-256 verification manifests.</span>
+      </a>
+    </div>
+
+    <h2 id="reproduce">6. Reproduce on CPU &amp; For Agents</h2>
+    <pre class="code-block">git clone https://github.com/Atlas3DSS/platos-phonograph.git
+cd platos-phonograph
+python3 -B -W error -m unittest discover -s tests -v
+python3 -B scripts/reproduce_script_probes.py
+python3 -B scripts/reproduce_music_gate.py</pre>
+    <p><strong>For automated agents and auditors:</strong> Complete structured JSON evidence for this page is published at <a href="data/platos-phonograph.json"><code>data/platos-phonograph.json</code></a> and <a href="data/platos-flashlight.json"><code>data/platos-flashlight.json</code></a> (zero private paths, zero bundled weights, Apache-2.0 code strictly isolated from external CC BY-NC 4.0 <code>m-a-p/YuE2-3B</code> audio showcases).</p>
+
+    <footer class="lab-footer">
+      <p><strong>Plato's Phonograph</strong> · Atlas 3D / Monkey Alignment · Inspired by <em>Plato's Key</em> (Cheng, Liu, Yau, &amp; Re, Stanford Hazy Research) and <em>The Platonic Manifold</em> (Sharpe, Project 89). Code licensed Apache-2.0; all linked <code>YuE2-3B</code> sung showcases licensed strictly CC BY-NC 4.0 attributing <code>m-a-p/YuE2-3B</code> and <code>m-a-p/YuE2-Vae</code>.</p>
+    </footer>
+  </article>
+
+  <script>
+  (function () {
+    const themeBtn = document.getElementById("themeToggle");
+    function syncThemeLabel() {
+      const cur = document.documentElement.dataset.theme || "dark";
+      themeBtn.textContent = "Theme: " + (cur === "dark" ? "Dark" : "Light");
+    }
+    themeBtn.addEventListener("click", () => {
+      const next = (document.documentElement.dataset.theme === "dark") ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem("ma-theme", next); } catch (e) {}
+      syncThemeLabel();
+    });
+    syncThemeLabel();
+
+    const FAM_COLORS = {
+      "Indo-European": "#82C232",
+      "Niger-Congo": "#eab94e",
+      "Afro-Asiatic": "#63bfe0",
+      "Sino-Tibetan": "#ef7f75",
+      "Austronesian": "#59cfa0",
+      "Turkic": "#eb936a",
+      "Dravidian": "#d48ec4",
+      "Uralic": "#73b2ed",
+      "Austroasiatic": "#a9c44f",
+      "Other": "#9ba5ab"
+    };
+    function famColor(f) { return FAM_COLORS[f] || "#9ba5ab"; }
+
+    fetch("data/platos-phonograph.json")
+      .then(r => r.json())
+      .then(data => {
+        initSphere(data.atlas_102);
+        initScripts(data.blind_scripts);
+        initMusic(data.verified_ledger_music);
+      })
+      .catch(err => {
+        document.getElementById("sphereReadout").textContent = "Serve over HTTP to load data/platos-phonograph.json (" + err + ")";
+      });
+
+    function initSphere(atlas) {
+      const canvas = document.getElementById("sphereCanvas");
+      const ctx = canvas.getContext("2d");
+      const readout = document.getElementById("sphereReadout");
+      const filterBar = document.getElementById("familyFilters");
+      const langs = atlas.languages;
+      const byCode = Object.fromEntries(langs.map(l => [l.code, l]));
+
+      let rotY = 0.55, rotX = 0.28, dragging = false, lastX = 0, lastY = 0;
+      let activeFam = "ALL";
+      let selected = byCode["nl_nl"] || langs[0];
+      let projected = [];
+
+      const topFams = ["ALL", "Indo-European", "Niger-Congo", "Afro-Asiatic", "Austronesian", "Sino-Tibetan", "Turkic", "Dravidian", "Uralic"];
+      topFams.forEach(f => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "pill-btn" + (f === "ALL" ? " active" : "");
+        b.textContent = f === "ALL" ? "All (" + langs.length + ")" : f;
+        b.addEventListener("click", () => {
+          activeFam = f;
+          filterBar.querySelectorAll(".pill-btn").forEach(x => x.classList.toggle("active", x === b));
+          draw();
+        });
+        filterBar.appendChild(b);
+      });
+
+      function projectPoint(x, y, z) {
+        const cy = Math.cos(rotY), sy = Math.sin(rotY);
+        const cx = Math.cos(rotX), sx = Math.sin(rotX);
+        const x1 = x * cy - z * sy;
+        const z1 = x * sy + z * cy;
+        const y2 = y * cx - z1 * sx;
+        const z2 = y * sx + z1 * cx;
+        const scale = 215 * (2.6 / (3.4 - z2));
+        return { sx: canvas.width * 0.5 + x1 * scale, sy: canvas.height * 0.52 - y2 * scale, z: z2 };
+      }
+
+      function updateReadout(l) {
+        readout.innerHTML =
+          "<strong>" + l.code + "</strong> (" + l.family + ") &middot; F0=" + l.f0_hz + " Hz &middot; F1/F2=" +
+          l.f1_hz + "/" + l.f2_hz + " Hz &middot; Syllable rate=" + l.mod_hz + " Hz &middot; Geodesic to en_us=" +
+          l.deg_en + " deg &middot; Nearest neighbor: <strong>" + l.nn_code + "</strong> (" + l.nn_deg + " deg)";
+      }
+
+      function draw() {
+        const W = canvas.width, H = canvas.height;
+        ctx.fillStyle = "#141718";
+        ctx.fillRect(0, 0, W, H);
+
+        // Wireframe meridians & parallels
+        ctx.strokeStyle = "rgba(155,165,171,0.13)";
+        ctx.lineWidth = 1;
+        for (let lat = -60; lat <= 60; lat += 30) {
+          ctx.beginPath();
+          const rad = lat * Math.PI / 180;
+          for (let lon = 0; lon <= 360; lon += 10) {
+            const lr = lon * Math.PI / 180;
+            const p = projectPoint(Math.cos(rad) * Math.cos(lr), Math.sin(rad), Math.cos(rad) * Math.sin(lr));
+            if (lon === 0) ctx.moveTo(p.sx, p.sy); else ctx.lineTo(p.sx, p.sy);
+          }
+          ctx.stroke();
+        }
+        for (let lon = 0; lon < 180; lon += 30) {
+          ctx.beginPath();
+          const lr = lon * Math.PI / 180;
+          for (let a = 0; a <= 360; a += 10) {
+            const ar = a * Math.PI / 180;
+            const p = projectPoint(Math.cos(ar) * Math.cos(lr), Math.sin(ar), Math.cos(ar) * Math.sin(lr));
+            if (a === 0) ctx.moveTo(p.sx, p.sy); else ctx.lineTo(p.sx, p.sy);
+          }
+          ctx.stroke();
+        }
+
+        projected = langs.map(l => ({ l, ...projectPoint(l.x, l.y, l.z) }));
+        projected.sort((a, b) => a.z - b.z);
+
+        // Draw geodesic link from selected language to nearest neighbor
+        if (selected && byCode[selected.nn_code]) {
+          const a = projectPoint(selected.x, selected.y, selected.z);
+          const b = projectPoint(byCode[selected.nn_code].x, byCode[selected.nn_code].y, byCode[selected.nn_code].z);
+          ctx.strokeStyle = "#82C232";
+          ctx.lineWidth = 2;
+          ctx.setLineDash([5, 4]);
+          ctx.beginPath();
+          ctx.moveTo(a.sx, a.sy);
+          ctx.lineTo(b.sx, b.sy);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
+
+        projected.forEach(p => {
+          const match = (activeFam === "ALL" || p.l.family === activeFam);
+          const isSel = selected && p.l.code === selected.code;
+          const isNN = selected && p.l.code === selected.nn_code;
+          const r = isSel ? 7.5 : (isNN ? 6 : (match ? 4.6 : 2.5));
+          ctx.globalAlpha = match ? (0.35 + 0.65 * ((p.z + 1) * 0.5)) : 0.14;
+          ctx.fillStyle = famColor(p.l.family);
+          ctx.beginPath();
+          ctx.arc(p.sx, p.sy, r, 0, Math.PI * 2);
+          ctx.fill();
+          if (isSel || isNN) {
+            ctx.globalAlpha = 1.0;
+            ctx.strokeStyle = "#ffffff";
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            ctx.fillStyle = "#f3f5f4";
+            ctx.font = "bold 12px ui-monospace, monospace";
+            ctx.fillText(p.l.code, p.sx + 10, p.sy + 4);
+          } else if (match && p.z > 0.35 && activeFam !== "ALL") {
+            ctx.fillStyle = "#d5dcda";
+            ctx.font = "11px ui-monospace, monospace";
+            ctx.fillText(p.l.code, p.sx + 7, p.sy + 3);
+          }
+        });
+        ctx.globalAlpha = 1.0;
+
+        // Top-left legend stamp
+        ctx.fillStyle = "#9ba5ab";
+        ctx.font = "12px ui-monospace, monospace";
+        ctx.fillText("102 FLEURS LANGUAGES (REAL PCA BIOMARKER SPHERE) · DRAG TO ROTATE · CLICK DOT", 16, 24);
+      }
+
+      canvas.addEventListener("pointerdown", e => {
+        dragging = true; lastX = e.clientX; lastY = e.clientY;
+        const rect = canvas.getBoundingClientRect();
+        const mx = (e.clientX - rect.left) * (canvas.width / rect.width);
+        const my = (e.clientY - rect.top) * (canvas.height / rect.height);
+        let best = null, bestD = 18;
+        projected.forEach(p => {
+          const d = Math.hypot(p.sx - mx, p.sy - my);
+          if (d < bestD) { bestD = d; best = p.l; }
+        });
+        if (best) { selected = best; updateReadout(selected); draw(); }
+      });
+      window.addEventListener("pointermove", e => {
+        if (!dragging) return;
+        rotY += (e.clientX - lastX) * 0.008;
+        rotX = Math.max(-1.3, Math.min(1.3, rotX + (e.clientY - lastY) * 0.008));
+        lastX = e.clientX; lastY = e.clientY;
+        draw();
+      });
+      window.addEventListener("pointerup", () => { dragging = false; });
+
+      updateReadout(selected);
+      draw();
+      let idleSpin = true;
+      canvas.addEventListener("pointerdown", () => { idleSpin = false; });
+      function tick() {
+        if (idleSpin) { rotY += 0.0025; draw(); }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    function initScripts(scripts) {
+      const canvas = document.getElementById("scriptCanvas");
+      const ctx = canvas.getContext("2d");
+      const readout = document.getElementById("scriptReadout");
+      const tabs = document.getElementById("scriptTabs");
+      let tab = "aegean";
+
+      function draw() {
+        const W = canvas.width, H = canvas.height;
+        ctx.fillStyle = "#141718";
+        ctx.fillRect(0, 0, W, H);
+        ctx.font = "bold 14px ui-monospace, monospace";
+        ctx.fillStyle = "#82C232";
+
+        if (tab === "aegean") {
+          ctx.fillText("TRACK 03: OPAQUE-SIGN DISTRIBUTIONAL RECOVERY (1,000-SEED PERMUTATION NULL)", 24, 34);
+          const bars = [
+            { lbl: "Linear B Kober same-C rate (observed)", val: scripts.linear_b.kober_same_c_rate, color: "#82C232", note: "71.43% (p=0.001)" },
+            { lbl: "Linear B Kober permutation null mean", val: scripts.linear_b.kober_null_mean, color: "#626b70", note: "7.42% null" },
+            { lbl: "Linear A positional sign concentration", val: scripts.linear_a.pos_conc, color: "#63bfe0", note: "0.6276 vs 0.5506 null (p=0.002)" },
+            { lbl: "Linear A alternating stems (scaled /10)", val: scripts.linear_a.alt_stems / 10, color: "#eab94e", note: "5 stems vs 1.14 null (p=0.004) · NOT_KNOWABLE" }
+          ];
+          bars.forEach((b, i) => {
+            const y = 76 + i * 74;
+            ctx.fillStyle = "#d5dcda";
+            ctx.font = "13px system-ui, sans-serif";
+            ctx.fillText(b.lbl, 24, y);
+            ctx.fillStyle = "#222629";
+            ctx.fillRect(24, y + 10, 620, 26);
+            ctx.fillStyle = b.color;
+            ctx.fillRect(24, y + 10, Math.max(8, b.val * 620), 26);
+            ctx.fillStyle = "#f3f5f4";
+            ctx.font = "bold 12px ui-monospace, monospace";
+            ctx.fillText(b.note, 658, y + 28);
+          });
+          readout.innerHTML =
+            "<strong>Linear B (positive control):</strong> 141 words, Kober triplets 71.43% (p=0.001), Ventris C-rows p=0.001, V-cols p=0.004. " +
+            "<strong>Cypriot:</strong> C-rows p=0.002, V-cols p=0.023. " +
+            "<strong>Linear A:</strong> 5 alternating stems (p=0.004), spectral L2 to Linear B = 0.00885 vs Cypriot 0.0237. Boundary: <code>" + scripts.linear_a.verdict + "</code>.";
+        } else {
+          ctx.fillText("TRACK 27: LEMNIAN STELE SUBLEXICAL COSINE NEIGHBORS (CHAR 2..3-GRAMS, p=0.001)", 24, 34);
+          const ns = scripts.etruscan.lemnian_char23_neighbors;
+          ns.forEach((n, i) => {
+            const y = 74 + i * 58;
+            const isEtr = n.corpus.startsWith("etruscan");
+            ctx.fillStyle = isEtr ? "#82C232" : "#9ba5ab";
+            ctx.font = "bold 13px ui-monospace, monospace";
+            ctx.fillText("#" + (i + 1) + "  " + n.corpus, 24, y + 20);
+            ctx.fillStyle = "#222629";
+            ctx.fillRect(210, y + 4, 520, 24);
+            ctx.fillStyle = isEtr ? "#82C232" : "#626b70";
+            ctx.fillRect(210, y + 4, (n.cosine / 0.5) * 520, 24);
+            ctx.fillStyle = "#f3f5f4";
+            ctx.fillText("cos = " + n.cosine.toFixed(4) + (isEtr ? "  [TYRSENIAN]" : "  [IE CONTROL]"), 744, y + 21);
+          });
+          readout.innerHTML =
+            "<strong>1A Etruscan Blind Morphology:</strong> Z=" + scripts.etruscan.blind_morph_z + " (p=" + scripts.etruscan.blind_morph_p + "). " +
+            "<strong>1B 5th-c. BCE Syncope (Pyrgi to Liber Linteus):</strong> vowel ratio dropped -" + scripts.etruscan.syncope_vowel_drop.toFixed(4) +
+            " (p=" + scripts.etruscan.syncope_vowel_p + "), Etruscan letter 'o' rate = 0.0000. " +
+            "<strong>1C Confound caught:</strong> pure suffix profile p=" + scripts.etruscan.lemnian_suffix_p_confound + " (Lemnian uses Greek 'o' 0.0855), while internal 2..3-grams snap Lemnian to Archaic Etruscan (+0.0832, p=0.001).";
+        }
+      }
+
+      tabs.querySelectorAll(".pill-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          tab = btn.dataset.tab;
+          tabs.querySelectorAll(".pill-btn").forEach(b => b.classList.toggle("active", b === btn));
+          draw();
+        });
+      });
+      draw();
+    }
+
+    function initMusic(m) {
+      const canvas = document.getElementById("musicCanvas");
+      const ctx = canvas.getContext("2d");
+      const readout = document.getElementById("musicReadout");
+      const tabs = document.getElementById("musicTabs");
+      let mode = "overview";
+
+      function draw() {
+        const W = canvas.width, H = canvas.height;
+        ctx.fillStyle = "#141718";
+        ctx.fillRect(0, 0, W, H);
+        ctx.font = "bold 14px ui-monospace, monospace";
+        ctx.fillStyle = "#82C232";
+
+        if (mode === "overview") {
+          ctx.fillText("VERIFIED-LEDGER MUSIC GATE: INFERENCE SELECTION (+16.24) VS SMALL-N SFT NULL (-1.615)", 24, 34);
+          const items = [
+            { lbl: "Pass@1 Stock Harvest (12 ancient ballads)", val: m.harvest_mean_pass1, col: "#626b70" },
+            { lbl: "Inference Best-of-3 Selection (all 12)", val: m.harvest_bestof3_all12, col: "#59cfa0" },
+            { lbl: "Inference Best-of-3 Selection (9 gated winners)", val: m.harvest_bestof3_gated9, col: "#82C232" },
+            { lbl: "Held-Out Stock Baseline (8 unseen songs)", val: m.sft_lora_stock_mean, col: "#73b2ed" },
+            { lbl: "Held-Out Small-N SFT LoRA (scale 1.0, NULL)", val: m.sft_lora_scale10_mean, col: "#ef7f75" },
+            { lbl: "Held-Out Small-N SFT LoRA (scale 0.35, NULL)", val: m.sft_lora_scale035_mean, col: "#eb936a" },
+            { lbl: "Best-of-2 Complementarity (Stock + LoRA 1.0)", val: m.best_of_2_complementarity, col: "#eab94e" }
+          ];
+          items.forEach((it, i) => {
+            const y = 66 + i * 47;
+            ctx.fillStyle = "#d5dcda";
+            ctx.font = "12.5px system-ui, sans-serif";
+            ctx.fillText(it.lbl, 24, y + 17);
+            ctx.fillStyle = "#222629";
+            ctx.fillRect(360, y + 2, 470, 22);
+            ctx.fillStyle = it.col;
+            ctx.fillRect(360, y + 2, (it.val / 100.0) * 470, 22);
+            ctx.fillStyle = "#f3f5f4";
+            ctx.font = "bold 12.5px ui-monospace, monospace";
+            ctx.fillText(it.val.toFixed(2) + " / 100", 844, y + 18);
+          });
+          readout.innerHTML =
+            "<strong>Verdict:</strong> <code>" + m.verdict + "</code>. Deterministic Best-of-3 selection lifts scores by <strong>+11.28 to +16.24 pts</strong> immediately; small-N SFT without negative-contrast DPO/GRPO produces 5W/0T/3L (median +2.98, mean -1.615 due to 2 over-steered outliers).";
+        } else {
+          ctx.fillText("8 STRICT HELD-OUT SONGS: STOCK (BLUE) VS SMALL-N SFT LORA 1.0 (LIME WIN / CORAL LOSS)", 24, 34);
+          m.pairs.forEach((p, i) => {
+            const y = 62 + i * 42;
+            const shortName = p.id.replace("__seed", " s").slice(0, 32);
+            ctx.fillStyle = "#d5dcda";
+            ctx.font = "11.5px ui-monospace, monospace";
+            ctx.fillText(shortName, 20, y + 18);
+            ctx.fillStyle = "#73b2ed";
+            ctx.fillRect(280, y + 3, (p.stock / 100) * 510, 11);
+            ctx.fillStyle = p.delta >= 0 ? "#82C232" : "#ef7f75";
+            ctx.fillRect(280, y + 16, (p.lora / 100) * 510, 11);
+            ctx.fillStyle = p.delta >= 0 ? "#82C232" : "#ef7f75";
+            ctx.font = "bold 12px ui-monospace, monospace";
+            ctx.fillText((p.delta >= 0 ? "+" : "") + p.delta.toFixed(2), 806, y + 19);
+            ctx.fillStyle = "#9ba5ab";
+            ctx.font = "11px ui-monospace, monospace";
+            ctx.fillText(p.stock.toFixed(1) + "->" + p.lora.toFixed(1), 864, y + 19);
+          });
+          readout.innerHTML =
+            "<strong>8/8 valid ABC, 8/8 unclipped (0 samples).</strong> Five held-out wins (including unseen Old English Seafarer +9.01 and +10.48) offset by two over-steered losses (-14.09 and -24.22).";
+        }
+      }
+
+      tabs.querySelectorAll(".pill-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          mode = btn.dataset.mode;
+          tabs.querySelectorAll(".pill-btn").forEach(b => b.classList.toggle("active", b === btn));
+          draw();
+        });
+      });
+      draw();
+    }
+  })();
+  </script>
+</body>
+</html>

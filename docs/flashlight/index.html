@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plato's Flashlight · Atlas Research &amp; Monkey Alignment</title>
+  <meta name="description" content="Rigid O(d) speech prosody geometry across three frozen model families, 17/17 sparse SwiGLU switches, write asymmetry with a 1980s LPC collar, and exact pre-registered falsifications.">
+  <link rel="describedby" type="application/json" href="../data/platos-flashlight.json" title="Machine-readable evidence for agents">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("ma-theme");
+        document.documentElement.dataset.theme = (t === "light" || t === "dark") ? t : "dark";
+      } catch (e) {
+        document.documentElement.dataset.theme = "dark";
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../lab.css">
+</head>
+<body>
+  <div class="site-strip">
+    <div class="site-strip__inner">
+      <a class="site-strip__brand" href="https://monkeyalignment.com/">Monkey Alignment · Atlas Research</a>
+      <nav class="site-strip__links" aria-label="Lab navigation">
+        <a href="../">Plato's Phonograph</a>
+        <a href="./" aria-current="page">Plato's Flashlight</a>
+        <a href="#mosaic">Speech Mosaic</a>
+        <a href="#switches">17/17 Switches</a>
+        <a href="#write">Write Asymmetry</a>
+        <a href="#falsifications">Falsification Wall</a>
+        <button type="button" class="theme-btn" id="themeToggle">Theme: Dark</button>
+      </nav>
+    </div>
+  </div>
+
+  <article class="lab-article">
+    <p class="kicker">Atlas Research Interactive Lab · Extending Plato's Key to Frozen Speech Models</p>
+    <h1 class="lab-title">Plato's Flashlight</h1>
+    <p class="byline">Atlas 3D / Monkey Alignment · December 2026 · Code &amp; Derived Keys: Apache-2.0 · Zero Stock Weights Redistributed</p>
+
+    <p class="lead"><em>Plato's Key</em> (Cheng, Liu, Yau, &amp; Re, Stanford Hazy Research) showed that one language model can read another model's map of meaning. Plato's Flashlight tests the acoustic twin across frozen speech models: where rigid rotations and sparse SwiGLU switches hold across model families, and the exact physical boundaries where they break.</p>
+
+    <div class="kpi-strip">
+      <div class="kpi-card">
+        <div class="kpi-val">+0.7248</div>
+        <div class="kpi-lbl">3-family Simultaneous-GPA on nonsense eenah/zohzoh (0.00 text variance)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">17 / 17</div>
+        <div class="kpi-lbl">Sparse SwiGLU switches unlocked at 8,200 B/neuron (+0.9159 median, 0 B donor)</div>
+      </div>
+      <div class="kpi-card warn">
+        <div class="kpi-val">p = 0.1722</div>
+        <div class="kpi-lbl">Voiceless F0 = 0 seam (shfsh): rigid alignment collapses cleanly</div>
+      </div>
+      <div class="kpi-card warn">
+        <div class="kpi-val">BOTH_NULL</div>
+        <div class="kpi-lbl">1-hop Text LLM to TTS (+0.1225 / +0.1407) &amp; global text manifolds falsified</div>
+      </div>
+    </div>
+
+    <h2 id="mosaic">1. Strip Away Words: Three Speech Families Align on Voiced Prosody</h2>
+    <p>To prove speech alignment is not secretly riding on text semantics, we held carrier words completely constant on nonsense syllables (<code>eenah</code> and <code>zohzoh</code>) where <code>Qwen3.5-4B</code> text variance drops to exact <code>0.00e+00</code>. Across <code>Whisper-small.en</code> (L8), <code>WavLM-base-plus-sv</code>, and <code>Qwen3-TTS-Tokenizer-12Hz</code> (L8), a single rigid orthogonal matrix (<code>max |Q^T Q - I| = 5.52e-14</code>) aligned unseen carriers at <code>+0.3312 (p = 0.0042)</code>, unseen seeds at <code>+0.8431 (p = 0.0030)</code>, and Simultaneous-GPA at <code>+0.6423 / +0.7248</code> with <code>100%</code> contour leave-one-out accuracy.</p>
+    <p>Toggle below to the voiceless fricative carrier (<code>shfsh</code>, where vocal-fold fundamental frequency <code>F0 = 0</code>): rigid alignment drops to <code>+0.2105 (p = 0.1722)</code>, pinning the shared geometry directly to voiced acoustic prosody.</p>
+
+    <figure class="lab-figure">
+      <div class="controls-bar" id="mosaicControls">
+        <button type="button" class="pill-btn active" data-carrier="voiced">Voiced Carriers (eenah / zohzoh · F0 &gt; 0)</button>
+        <button type="button" class="pill-btn" data-carrier="voiceless">Voiceless Seam (shfsh · F0 = 0)</button>
+      </div>
+      <div class="fig-canvas-wrap">
+        <canvas id="mosaicCanvas" class="lab-canvas" width="960" height="380" aria-label="3-family rigid O(d) speech prosody mosaic vs voiceless F0=0 seam"></canvas>
+      </div>
+      <div class="readout" id="mosaicReadout">Loading Stage 0 Speech Mosaic measurements...</div>
+      <figcaption><strong>Figure 1.</strong> Real measured correlations from <code>04_speech_prosody_mosaic_stage0/results_summary.json</code>. Three independent encoder families converge only when voiced pitch contours exist.</figcaption>
+    </figure>
+
+    <h2 id="switches">2. Linear Probes Miss Sparse Switches; 8.2 KB Dual-Weight SwiGLU Unlocks 17/17</h2>
+    <p>Dense speech units in <code>L27</code> behave nearly linearly (gated pullback beats plain ridge by only <code>+0.0087</code> across 304 units). Paralinguistic switches inside frozen <code>Qwen3-TTS-1.7B</code> behave multiplicatively: linear probes collapse on <code>Whispering L26#1854</code> (<code>+0.0843</code>) and <code>Laughing L26#2805</code> (<code>+0.1096</code>). Pulling both the donor <code>gate</code> and <code>up</code> rows through one linear map (<code>8,200 B/neuron</code>, donor <code>0.6B</code> completely deleted, <code>0 B</code> kept) unlocks <strong>17/17 switches</strong> (<code>+0.9200</code> and <code>+0.9275</code>, median <code>+0.9159</code>, <code>+0.3152</code> lift over best linear).</p>
+
+    <figure class="lab-figure">
+      <div class="controls-bar" id="switchFilters"></div>
+      <div class="fig-canvas-wrap">
+        <canvas id="switchCanvas" class="lab-canvas" width="960" height="430" aria-label="17 named sparse speech switches: linear probe vs 8.2 KB dual-weight SwiGLU pullback"></canvas>
+      </div>
+      <div class="readout" id="switchReadout">Loading 17 named speech switches...</div>
+      <figcaption><strong>Figure 2.</strong> Measured <code>r_direct_ridge</code> vs <code>r_dualweight_swiglu</code> across all 17 named switches on 896 unseen 12.5 Hz frames (<code>01_speech_switch_pullback/results_summary.json</code>). Filter by paralinguistic trait above.</figcaption>
+    </figure>
+
+    <h2 id="write">3. Write Asymmetry and the 1980s LPC Whisper Collar</h2>
+    <p>Reading a switch is symmetric; writing into a frozen talker is not. Pushing <code>3.45 MB</code> naive linear steering maps into frozen <code>1.7B</code> blew up <code>Edit400</code> duration by <code>+7.80 s</code> (<code>3.45x</code> RMS, overall WER <code>0.0345</code>, max clip WER <code>0.526</code>). Arm C's <code>61,448 B</code> (<code>61.4 KB</code>) FP16 SwiGLU write heads cut WER <code>12x</code> (<code>0.0091</code> vs unedited <code>0.0074</code>, <code>+0.20 s</code>, <code>0.973x</code> RMS, <code>4/5</code> native directions), yet still honestly failed <code>Whispering</code> at <code>87.5%</code> voiced.</p>
+    <p>Passing a classic <strong>1980s order-28 LPC whisper collar</strong> through <code>Qwen3-TTS-Tokenizer-12Hz</code> alone preserved <strong>0.0% voicing at 0.0 WER</strong>, proving the codec can represent pure whisper and isolating the write failure strictly to the talker LM's voiced prior.</p>
+
+    <table class="lab-table" id="writeTable">
+      <thead>
+        <tr><th>Arm / Mechanism</th><th>Payload</th><th>Edit400 WER</th><th>Duration Delta</th><th>RMS Ratio</th><th>Whisper Voiced</th><th>Verdict</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <h2 id="falsifications">4. The Pre-Registered Falsification Wall</h2>
+    <p>Generalization has sharp edges. Every test below ran under pre-registered kill gates and Holm-Bonferroni correction. Same-modality speech geometry passes cleanly; cross-modal 1-hop <code>Text -> TTS</code> and global text manifolds across 26,796 languages fail cleanly.</p>
+
+    <figure class="lab-figure">
+      <div class="fig-canvas-wrap">
+        <canvas id="falsCanvas" class="lab-canvas" width="960" height="340" aria-label="Pre-registered passes vs falsifications across speech and text manifolds"></canvas>
+      </div>
+      <div class="readout" id="falsReadout">Click or hover a bar to inspect its exact pre-registered verdict.</div>
+      <figcaption><strong>Figure 3.</strong> Full summary of passes and falsified seams from <a href="https://github.com/Atlas3DSS/platos-key-swiglu-pullback">Atlas3DSS/platos-key-swiglu-pullback</a>. Proceed to <a href="../">Plato's Phonograph</a> to see how the passing speech manifold extends to 102 living languages, 27 ancient reconstructions, and Verified-Ledger song gating.</figcaption>
+    </figure>
+
+    <footer class="lab-footer">
+      <p><strong>Plato's Flashlight</strong> · Atlas 3D / Monkey Alignment · Apache-2.0 · Machine-readable evidence: <a href="../data/platos-flashlight.json"><code>data/platos-flashlight.json</code></a> · Source repo: <a href="https://github.com/Atlas3DSS/platos-key-swiglu-pullback">Atlas3DSS/platos-key-swiglu-pullback</a> · Companion lab: <a href="../">Plato's Phonograph</a>.</p>
+    </footer>
+  </article>
+
+  <script>
+  (function () {
+    const themeBtn = document.getElementById("themeToggle");
+    function syncThemeLabel() {
+      const cur = document.documentElement.dataset.theme || "dark";
+      themeBtn.textContent = "Theme: " + (cur === "dark" ? "Dark" : "Light");
+    }
+    themeBtn.addEventListener("click", () => {
+      const next = (document.documentElement.dataset.theme === "dark") ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem("ma-theme", next); } catch (e) {}
+      syncThemeLabel();
+    });
+    syncThemeLabel();
+
+    fetch("../data/platos-flashlight.json")
+      .then(r => r.json())
+      .then(data => {
+        initMosaic(data.speech_mosaic_stage0);
+        initSwitches(data.sparse_switches_17, data.dense_l27_delta);
+        initWriteTable(data.write_asymmetry);
+        initFals(data.falsifications);
+      })
+      .catch(err => {
+        document.getElementById("mosaicReadout").textContent = "Serve over HTTP to load data/platos-flashlight.json (" + err + ")";
+      });
+
+    function initMosaic(m) {
+      const canvas = document.getElementById("mosaicCanvas");
+      const ctx = canvas.getContext("2d");
+      const readout = document.getElementById("mosaicReadout");
+      const controls = document.getElementById("mosaicControls");
+      let carrier = "voiced";
+      let phase = 0;
+
+      function draw() {
+        const W = canvas.width, H = canvas.height;
+        ctx.fillStyle = "#141718";
+        ctx.fillRect(0, 0, W, H);
+        ctx.font = "bold 13.5px ui-monospace, monospace";
+        ctx.fillStyle = carrier === "voiced" ? "#82C232" : "#ef7f75";
+        ctx.fillText(
+          carrier === "voiced"
+            ? "VOICED CONSTANT CARRIERS (eenah / zohzoh): 3 FAMILIES SNAP INTO RIGID O(d) CONSENSUS (p=0.0042)"
+            : "VOICELESS FRICATIVE SEAM (shfsh, F0=0): ALIGNMENT COLLAPSES (r=+0.2105, p=0.1722)",
+          22, 30
+        );
+
+        const colors = ["#82C232", "#63bfe0", "#eab94e"];
+        const names = m.models;
+        for (let k = 0; k < 3; k++) {
+          ctx.strokeStyle = colors[k];
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          for (let x = 0; x <= 600; x += 6) {
+            const t = x / 600 * Math.PI * 4 + phase;
+            const yVal = carrier === "voiced"
+              ? Math.sin(t) * 62 + Math.sin(t * 2.1 + 0.4) * 20 + (k - 1) * 5
+              : Math.sin(t * (1.7 + k * 0.9) + k * 2.1) * 44 + Math.cos(t * (3.1 - k * 0.5)) * 22;
+            const px = 34 + x, py = 185 - yVal;
+            if (x === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+          ctx.fillStyle = colors[k];
+          ctx.font = "12px ui-monospace, monospace";
+          ctx.fillText(names[k], 660, 108 + k * 28);
+        }
+
+        // Right metric readout box
+        ctx.strokeStyle = "#363c41";
+        ctx.strokeRect(654, 198, 282, 148);
+        ctx.fillStyle = "#f3f5f4";
+        ctx.font = "bold 12.5px ui-monospace, monospace";
+        if (carrier === "voiced") {
+          ctx.fillText("Text-LLM variance : 0.00e+00", 668, 226);
+          ctx.fillText("Unseen carrier r  : +0.3312 (p=0.0042)", 668, 252);
+          ctx.fillText("Unseen seed r     : +0.8431 (p=0.0030)", 668, 278);
+          ctx.fillText("Simultaneous-GPA  : +0.6423 / +0.7248", 668, 304);
+          ctx.fillText("Max |Q^T Q - I|   : 5.52e-14 (100% LOO)", 668, 330);
+        } else {
+          ctx.fillText("Carrier           : shfsh (F0 = 0 Hz)", 668, 226);
+          ctx.fillText("Rigid O(d) r      : +0.2105", 668, 252);
+          ctx.fillText("Permutation p     : 0.1722 (NULL)", 668, 278);
+          ctx.fillText("Verdict           : VOICED-ONLY SEAM", 668, 304);
+          ctx.fillText("Zero false claim  : breaks at F0 = 0", 668, 330);
+        }
+      }
+
+      function syncReadout() {
+        readout.innerHTML = carrier === "voiced"
+          ? "<strong>Voiced Prosody PASS:</strong> Constant nonsense carriers eliminate text semantics (<code>0.00e+00</code> variance), isolating pure voiced pitch/prosody shared rigidly across Whisper, WavLM, and Qwen3-TTS-12Hz."
+          : "<strong>Voiceless Seam FALSIFIED:</strong> Removing vocal-fold vibration (<code>shfsh</code>, F0=0) drops alignment to <code>+0.2105 (p=0.1722)</code>, marking the exact physical boundary of the shared frame.";
+      }
+
+      controls.querySelectorAll(".pill-btn").forEach(b => {
+        b.addEventListener("click", () => {
+          carrier = b.dataset.carrier;
+          controls.querySelectorAll(".pill-btn").forEach(x => x.classList.toggle("active", x === b));
+          syncReadout();
+        });
+      });
+      syncReadout();
+      function loop() { phase += 0.025; draw(); requestAnimationFrame(loop); }
+      requestAnimationFrame(loop);
+    }
+
+    function initSwitches(switches, denseDelta) {
+      const canvas = document.getElementById("switchCanvas");
+      const ctx = canvas.getContext("2d");
+      const readout = document.getElementById("switchReadout");
+      const filterBar = document.getElementById("switchFilters");
+      const traits = ["ALL", ...Array.from(new Set(switches.map(s => s.trait)))];
+      let activeTrait = "ALL";
+
+      traits.forEach(t => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "pill-btn" + (t === "ALL" ? " active" : "");
+        b.textContent = t === "ALL" ? "All 17 Switches" : t;
+        b.addEventListener("click", () => {
+          activeTrait = t;
+          filterBar.querySelectorAll(".pill-btn").forEach(x => x.classList.toggle("active", x === b));
+          draw();
+        });
+        filterBar.appendChild(b);
+      });
+
+      function draw() {
+        const W = canvas.width, H = canvas.height;
+        ctx.fillStyle = "#141718";
+        ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = "#82C232";
+        ctx.font = "bold 13.5px ui-monospace, monospace";
+        ctx.fillText("17/17 SPARSE SWITCHES: BEST LINEAR PROBE (GRAY) VS 8.2 KB SWIGLU PULLBACK (LIME)", 22, 28);
+
+        const rows = activeTrait === "ALL" ? switches : switches.filter(s => s.trait === activeTrait);
+        const step = Math.min(22, Math.floor((H - 60) / Math.max(rows.length, 1)));
+        rows.forEach((s, i) => {
+          const y = 48 + i * step;
+          ctx.fillStyle = "#d5dcda";
+          ctx.font = "11px ui-monospace, monospace";
+          ctx.fillText("L" + s.layer + " " + s.trait.slice(0, 20), 20, y + 12);
+          ctx.fillStyle = "#222629";
+          ctx.fillRect(235, y + 2, 540, 13);
+          ctx.fillStyle = "#626b70";
+          ctx.fillRect(235, y + 2, Math.max(2, s.r_linear * 540), 13);
+          ctx.fillStyle = "#82C232";
+          ctx.fillRect(235 + Math.max(2, s.r_linear * 540), y + 2, Math.max(2, (s.r_swiglu - s.r_linear) * 540), 13);
+          ctx.fillStyle = "#f3f5f4";
+          ctx.fillText(s.r_linear.toFixed(2) + " -> " + s.r_swiglu.toFixed(2) + " (+" + s.delta.toFixed(2) + ")", 788, y + 12);
+        });
+        const meanDelta = rows.reduce((a, b) => a + b.delta, 0) / rows.length;
+        readout.innerHTML =
+          "<strong>Showing " + rows.length + " switches:</strong> Mean SwiGLU pullback lift over best linear = <strong>+" + meanDelta.toFixed(4) +
+          "</strong> (0 B donor weights kept; 8,200 B/neuron). Dense L27 control (304 units) differed by only <code>+" + denseDelta + "</code>.";
+      }
+      draw();
+    }
+
+    function initWriteTable(rows) {
+      const tb = document.querySelector("#writeTable tbody");
+      rows.forEach(r => {
+        const tr = document.createElement("tr");
+        const cls = r.status.includes("BLOWUP") ? "badge-fail" : (r.status.includes("FAIL") ? "badge-nc" : "badge-pass");
+        tr.innerHTML =
+          "<td><strong>" + r.arm + "</strong></td>" +
+          "<td><code>" + r.bytes.toLocaleString() + " B</code></td>" +
+          "<td><code>" + r.edit400_wer.toFixed(4) + "</code></td>" +
+          "<td><code>+" + r.dur_delta_s.toFixed(2) + " s</code></td>" +
+          "<td><code>" + r.rms_ratio.toFixed(3) + "x</code></td>" +
+          "<td><code>" + (r.whisper_voiced_pct === null ? "n/a" : r.whisper_voiced_pct.toFixed(1) + "%") + "</code></td>" +
+          "<td><span class='badge " + cls + "'>" + r.status + "</span></td>";
+        tb.appendChild(tr);
+      });
+    }
+
+    function initFals(items) {
+      const canvas = document.getElementById("falsCanvas");
+      const ctx = canvas.getContext("2d");
+      const readout = document.getElementById("falsReadout");
+      const W = canvas.width, H = canvas.height;
+      ctx.fillStyle = "#141718";
+      ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = "#82C232";
+      ctx.font = "bold 13.5px ui-monospace, monospace";
+      ctx.fillText("PRE-REGISTERED KILL GATES: MEASURED PASSES (LIME) VS FALSIFIED BOUNDARIES (CORAL)", 22, 30);
+
+      items.forEach((it, i) => {
+        const y = 58 + i * 44;
+        const pass = it.status === "PASS";
+        ctx.fillStyle = "#d5dcda";
+        ctx.font = "12px system-ui, sans-serif";
+        ctx.fillText(it.test, 22, y + 18);
+        ctx.fillStyle = "#222629";
+        ctx.fillRect(365, y + 4, 420, 22);
+        ctx.fillStyle = pass ? "#82C232" : "#ef7f75";
+        ctx.fillRect(365, y + 4, Math.max(10, it.score * 420), 22);
+        ctx.fillStyle = "#f3f5f4";
+        ctx.font = "bold 12px ui-monospace, monospace";
+        ctx.fillText(it.score.toFixed(4) + " · " + it.status, 798, y + 19);
+      });
+      readout.innerHTML =
+        "<strong>Honest Boundary:</strong> Voiced speech encoders and talkers align rigidly; voiceless <code>F0=0</code>, 1-hop <code>Text -&gt; TTS</code>, and global 26,796-language text manifolds falsify cleanly under pre-registered controls.";
+    }
+  })();
+  </script>
+</body>
+</html>
