@@ -26,6 +26,7 @@
       <nav class="site-strip__links" aria-label="Lab navigation">
         <a href="./" aria-current="page">Plato's Phonograph</a>
         <a href="flashlight/">Plato's Flashlight</a>
+        <a href="#gallery">Songs &amp; Cinema</a>
         <a href="#sphere">102-Lang Sphere</a>
         <a href="#scripts">Blind Scripts</a>
         <a href="#music-gate">Music Gate</a>
@@ -114,9 +115,15 @@
       <figcaption><strong>Figure 3.</strong> Exact measurements from <code>ab_eval_report.json</code>. Best-of-2 complementarity (Stock + LoRA 1.0) reaches <code>67.491 (+3.649)</code>, showing the adapter adds sample diversity even when single-shot mean is null.</figcaption>
     </figure>
 
-    <h2>5. Decoupled Cinema &amp; Live Audio Showcases</h2>
-    <p>Long-form 1080p lip-synced historical cinema videos (such as the 4:05 Old English <em>Beowulf</em> ballad) initially hit a 7 GB cgroup OOM when loading the Video VAE inside the same process that sampled 22 Ref2VA shots (<code>~3.6 GB</code> retained RSS). Splitting rendering into <code>--phase sample-only</code> (persisting every shot latent) and a fresh <code>--phase decode-only</code> process dropped decode RSS to <strong>1.675 GB flat</strong> with mandatory contact-sheet visual QA.</p>
+    <h2 id="gallery">5. Songs &amp; Cinema Gallery (Playable Inline)</h2>
+    <p>Every finished historical song and lip-synced H3 cinema film streams directly from the license-isolated <code>CC BY-NC 4.0</code> showcase repository (<code>Atlas3DSS/ancient-fable-songs-and-yue2-ledger-rft</code>, attributing <code>m-a-p/YuE2-3B</code> and <code>m-a-p/YuE2-Vae</code>). New songs and films append directly to <a href="data/gallery.json"><code>data/gallery.json</code></a> and appear automatically on both GitHub Pages and Monkey Alignment. Long-form 1080p cinema renders use decoupled <code>--phase sample-only</code> and <code>--phase decode-only</code> execution (<code>1.675 GB</code> flat decode RSS) with mandatory contact-sheet visual QA.</p>
 
+    <div class="controls-bar" id="galleryFilters" role="group" aria-label="Filter songs and cinema gallery"></div>
+    <div class="gallery-grid" id="galleryGrid">
+      <div class="readout">Loading Songs &amp; Cinema Gallery...</div>
+    </div>
+
+    <h3>Companion Repositories &amp; Open Probes</h3>
     <div class="link-grid">
       <a class="link-card" href="https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/beowulf_cinema/index.html">
         <strong>Beowulf 4:05 Full H3 Cinema <span class="badge badge-nc">CC BY-NC</span></strong>
@@ -196,6 +203,80 @@ python3 -B scripts/reproduce_music_gate.py</pre>
       .catch(err => {
         document.getElementById("sphereReadout").textContent = "Serve over HTTP to load data/platos-phonograph.json (" + err + ")";
       });
+
+    fetch("data/gallery.json")
+      .then(r => r.json())
+      .then(g => initGallery(g))
+      .catch(err => {
+        document.getElementById("galleryGrid").innerHTML = "<div class='readout'>Serve over HTTP to load data/gallery.json (" + err + ")</div>";
+      });
+
+    function initGallery(gallery) {
+      const filtersEl = document.getElementById("galleryFilters");
+      const gridEl = document.getElementById("galleryGrid");
+      const items = gallery.items || [];
+      const cats = ["All", ...Array.from(new Set(items.map(it => it.category)))];
+      let activeCat = "All";
+
+      function esc(s) {
+        return String(s || "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[ch]));
+      }
+
+      function render() {
+        const shown = activeCat === "All" ? items : items.filter(it => it.category === activeCat);
+        gridEl.innerHTML = shown.map(it => {
+          const isVid = it.kind === "video";
+          const ytId = it.youtube_id || "";
+          const mediaHtml = isVid
+            ? (ytId
+              ? `<div class="yt-slot" data-yt="${esc(ytId)}"><video controls preload="none" poster="${esc(it.poster_url)}"><source src="${esc(it.media_url)}" type="video/mp4"></video></div>`
+              : `<video controls preload="none" poster="${esc(it.poster_url)}"><source src="${esc(it.media_url)}" type="video/mp4"></video>`)
+            : `<audio controls preload="none" src="${esc(it.media_url)}"></audio>`;
+          const ytBtn = ytId ? `<button type="button" class="pill-btn yt-embed-btn" data-yt="${esc(ytId)}">Play YouTube Embed</button><a href="https://www.youtube.com/watch?v=${esc(ytId)}" target="_blank" rel="noopener noreferrer">YouTube</a>` : "";
+          const masterLink = it.master_url ? `<a href="${esc(it.master_url)}" target="_blank" rel="noopener noreferrer">1080p Master (HF)</a>` : "";
+          return `<div class="gallery-card${isVid ? " featured" : ""}">
+            <div class="gallery-card__top">
+              <span class="badge ${isVid ? "badge-pass" : "badge-nc"}">${esc(it.category)} &middot; ${esc(it.duration)}</span>
+              <span class="badge badge-nc">${esc(it.license)}</span>
+            </div>
+            <h4 class="gallery-card__title">${esc(it.title)}</h4>
+            <p class="gallery-card__meta"><strong>${esc(it.era)}</strong> &middot; ${esc(it.meta)}</p>
+            ${mediaHtml}
+            <div class="gallery-card__links">
+              ${ytBtn}
+              <a href="${esc(it.page_url)}" target="_blank" rel="noopener noreferrer">Notes &amp; Lyrics</a>
+              <a href="${esc(it.media_url)}" target="_blank" rel="noopener noreferrer">Direct ${isVid ? "MP4" : "MP3"}</a>
+              ${masterLink}
+            </div>
+          </div>`;
+        }).join("");
+        gridEl.querySelectorAll(".yt-embed-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const id = btn.dataset.yt;
+            const slot = btn.closest(".gallery-card").querySelector(".yt-slot");
+            if (slot && id) {
+              slot.innerHTML = `<iframe width="100%" height="440" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+              btn.remove();
+            }
+          });
+        });
+      }
+
+      cats.forEach(cat => {
+        const count = cat === "All" ? items.length : items.filter(it => it.category === cat).length;
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "pill-btn" + (cat === "All" ? " active" : "");
+        b.textContent = cat + " (" + count + ")";
+        b.addEventListener("click", () => {
+          activeCat = cat;
+          filtersEl.querySelectorAll(".pill-btn").forEach(x => x.classList.toggle("active", x === b));
+          render();
+        });
+        filtersEl.appendChild(b);
+      });
+      render();
+    }
 
     function initSphere(atlas) {
       const canvas = document.getElementById("sphereCanvas");
