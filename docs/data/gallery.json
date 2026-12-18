@@ -1,9 +1,23 @@
 {
   "schema_version": "platos_phonograph_gallery_v1",
-  "updated_utc": "2026-12-18T19:10:00Z",
+  "updated_utc": "2026-12-18T19:48:00Z",
   "mandatory_label": "SYNTHETIC AND PLAUSIBLE ONLY (NOT A HISTORICAL RECORDING)",
   "license_notice": "All YuE2-3B sung audio and H3 cinema items stream from the strictly isolated CC BY-NC 4.0 showcase repository (Atlas3DSS/ancient-fable-songs-and-yue2-ledger-rft) attributing m-a-p/YuE2-3B and m-a-p/YuE2-Vae. Zero CC BY-NC media bytes are stored inside Apache-2.0 repositories.",
   "items": [
+    {
+      "id": "cinema_kali_yuga_3m55",
+      "kind": "video",
+      "category": "Cinema",
+      "title": "The Kali Yuga (Classical Sanskrit, Full 3:55 H3 Historical Cinema)",
+      "era": "Classical Sanskrit (Vishnu Purana 4.24 & Bhagavad Gita 4.7-4.8)",
+      "duration": "3:55",
+      "meta": "22 lip-synced MiniMax-H3-Ref2VA Gupta/Ellora/Konark temple & monsoon-ghat shots, Raga Bhairav Best-of-3 winner (natural Shantih ending), 1.444 GB decoupled decode, 0 clipped.",
+      "license": "CC BY-NC 4.0",
+      "media_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/kali_yuga_cinema/kali_yuga_classical_sanskrit_web_720p.mp4",
+      "poster_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/kali_yuga_cinema/kali_yuga_youtube_thumbnail_1280x720.png",
+      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/kali_yuga_cinema/index.html",
+      "master_url": "https://huggingface.co/datasets/Atlas3D/ancient-fable-songs-and-yue2-ledger-rft/resolve/main/masters/KALI_YUGA_Classical_Sanskrit_Full_H3_1080p_YouTube.mp4"
+    },
     {
       "id": "cinema_beowulf_4m05",
       "kind": "video",

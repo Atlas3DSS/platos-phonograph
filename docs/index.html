@@ -47,6 +47,14 @@
       <strong>Mandatory Scientific Honesty Boundary:</strong> Every historical voice reconstruction, dialect hypothesis, and sung ballad linked from this lab is strictly <strong>SYNTHETIC AND PLAUSIBLE ONLY (NOT A HISTORICAL RECORDING)</strong>. Zero ancient musical notation survives for Old English, Etruscan, or Bronze Age Aegean scripts. Living speakers of living dialects and classical oral traditions are always the sole ground truth.
     </div>
 
+    <h2 id="gallery">Songs &amp; Cinema Gallery (Playable Inline)</h2>
+    <p>Watch and listen immediately below. Every historical song and lip-synced H3 cinema film streams on demand (<code>preload="none"</code>, zero media bytes stored on this host) from the license-isolated <code>CC BY-NC 4.0</code> showcase repository (<code>Atlas3DSS/ancient-fable-songs-and-yue2-ledger-rft</code>, attributing <code>m-a-p/YuE2-3B</code> and <code>m-a-p/YuE2-Vae</code>). New songs and films append straight into <a href="data/gallery.json"><code>data/gallery.json</code></a> and appear here automatically.</p>
+
+    <div class="controls-bar" id="galleryFilters" role="group" aria-label="Filter songs and cinema gallery"></div>
+    <div class="gallery-grid" id="galleryGrid">
+      <div class="readout">Loading Songs &amp; Cinema Gallery...</div>
+    </div>
+
     <div class="kpi-strip">
       <div class="kpi-card">
         <div class="kpi-val">102 langs</div>
@@ -115,15 +123,8 @@
       <figcaption><strong>Figure 3.</strong> Exact measurements from <code>ab_eval_report.json</code>. Best-of-2 complementarity (Stock + LoRA 1.0) reaches <code>67.491 (+3.649)</code>, showing the adapter adds sample diversity even when single-shot mean is null.</figcaption>
     </figure>
 
-    <h2 id="gallery">5. Songs &amp; Cinema Gallery (Playable Inline)</h2>
-    <p>Every finished historical song and lip-synced H3 cinema film streams directly from the license-isolated <code>CC BY-NC 4.0</code> showcase repository (<code>Atlas3DSS/ancient-fable-songs-and-yue2-ledger-rft</code>, attributing <code>m-a-p/YuE2-3B</code> and <code>m-a-p/YuE2-Vae</code>). New songs and films append directly to <a href="data/gallery.json"><code>data/gallery.json</code></a> and appear automatically on both GitHub Pages and Monkey Alignment. Long-form 1080p cinema renders use decoupled <code>--phase sample-only</code> and <code>--phase decode-only</code> execution (<code>1.675 GB</code> flat decode RSS) with mandatory contact-sheet visual QA.</p>
-
-    <div class="controls-bar" id="galleryFilters" role="group" aria-label="Filter songs and cinema gallery"></div>
-    <div class="gallery-grid" id="galleryGrid">
-      <div class="readout">Loading Songs &amp; Cinema Gallery...</div>
-    </div>
-
-    <h3>Companion Repositories &amp; Open Probes</h3>
+    <h2>5. Companion Repositories &amp; Open Probes</h2>
+    <p>Long-form 1080p lip-synced historical cinema videos (4:05 Old English <em>Beowulf</em>, 3:55 Classical Sanskrit <em>The Kali Yuga</em>) use decoupled <code>--phase sample-only</code> and <code>--phase decode-only</code> execution (<code>1.44 to 1.68 GB</code> flat decode RSS) with mandatory contact-sheet visual QA.</p>
     <div class="link-grid">
       <a class="link-card" href="https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/beowulf_cinema/index.html">
         <strong>Beowulf 4:05 Full H3 Cinema <span class="badge badge-nc">CC BY-NC</span></strong>
