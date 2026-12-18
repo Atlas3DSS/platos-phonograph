@@ -47,12 +47,66 @@
       <strong>Mandatory Scientific Honesty Boundary:</strong> Every historical voice reconstruction, dialect hypothesis, and sung ballad linked from this lab is strictly <strong>SYNTHETIC AND PLAUSIBLE ONLY (NOT A HISTORICAL RECORDING)</strong>. Zero ancient musical notation survives for Old English, Etruscan, or Bronze Age Aegean scripts. Living speakers of living dialects and classical oral traditions are always the sole ground truth.
     </div>
 
-    <h2 id="gallery">Songs &amp; Cinema Gallery (Playable Inline)</h2>
-    <p>Watch and listen immediately below. Every historical song and lip-synced H3 cinema film streams on demand (<code>preload="none"</code>, zero media bytes stored on this host) from the license-isolated <code>CC BY-NC 4.0</code> showcase repository (<code>Atlas3DSS/ancient-fable-songs-and-yue2-ledger-rft</code>, attributing <code>m-a-p/YuE2-3B</code> and <code>m-a-p/YuE2-Vae</code>). New songs and films append straight into <a href="data/gallery.json"><code>data/gallery.json</code></a> and appear here automatically.</p>
+    <h2 id="gallery">Songs &amp; Cinema Gallery (Continuous Playlist &amp; Ephemeral Queue)</h2>
+    <p>Hit <strong>Play All Shown</strong> or click <strong>Play</strong> on any track to listen continuously without stopping (auto-advances straight to the next song). Click <strong>+ Queue</strong> on any card to assemble a session-only <strong>Ephemeral Playlist</strong> with shareable hash links. All audio streams on demand (<code>preload="none"</code>, zero media bytes stored on this host) from the license-isolated <code>CC BY-NC 4.0</code> showcase repository (<code>Atlas3DSS/ancient-fable-songs-and-yue2-ledger-rft</code>, attributing <code>m-a-p/YuE2-3B</code> and <code>m-a-p/YuE2-Vae</code>).</p>
+
+    <details class="postmortem-box" id="prealphaPostmortem">
+      <summary>Pre-Alpha v0.1 Modernity Path-Lock Postmortem (Why All 20 Archive Songs Sounded Too Modern and How Alpha v0.2 Fixes It)</summary>
+      <p><strong>Finding (verified acoustically across 20 archive winners, zero KV-cache or seed-bleed bug found in <code>YuE2Pipeline</code>):</strong> All 46 current items are preserved intact as <code>Pre-Alpha v0.1</code> so listeners can compare before and after. Four interacting root causes locked Pre-Alpha v0.1 into a modern 12-TET minor folk-ballad basin (tonic-aligned chroma cosine <strong>0.8837</strong>, 20-band spectral timbre cosine <strong>0.9961</strong>, Krumhansl-Schmuckler 12-TET minor correlation median <strong>0.821</strong>, off-12-TET deviation <strong>15.73 cents</strong>, major 3rd mass <strong>0.044</strong>, tritone mass <strong>0.046</strong>):</p>
+      <ul>
+        <li><strong>Prompt and target-key collapse:</strong> 20 of 20 archive songs targeted minor keys (10 Dm, 4 Em, 4 Am, 2 Cm) inside a narrow 64 to 96 BPM ballad band.</li>
+        <li><strong>Pop ballad template collapse:</strong> every song stamped a modern <code>[Intro] [Verse 1] [Chorus] [Verse 2] [Chorus] [Outro]</code> structure across 20 unrelated historical cultures.</li>
+        <li><strong>1982 Western minor gate:</strong> our Best-of-3 selector awarded 45 of 100 points from modern Krumhansl-Schmuckler 12-TET major/minor profiles, discarding non-tertian, modal, microtonal, or noisy ritual takes.</li>
+        <li><strong>Global model prior:</strong> left on auto CoT planning, YuE2-3B snaps back to modern pop-folk harmony. Alpha v0.2 breaks all four locks via explicit historical ABC score injection, diverse modes/meters/dissonance, an anti-modernity modal gate, and a Subspace Parliamentarian watching <code>(I - P_prior) P_req</code> holes. <a href="data/prealpha-postmortem.json">Read raw postmortem JSON</a>.</li>
+      </ul>
+    </details>
+
+    <div class="playlist-toolbar">
+      <div class="playlist-toolbar__group" id="releaseFilters" role="group" aria-label="Filter by release"></div>
+      <div class="playlist-toolbar__group">
+        <button type="button" class="pill-btn active" id="playAllShownBtn">Play All Shown</button>
+        <button type="button" class="pill-btn" id="toggleEphemeralBtn">Ephemeral Playlist (<span id="ephemeralCount">0</span>)</button>
+      </div>
+    </div>
+
+    <div class="ephemeral-drawer" id="ephemeralDrawer" hidden>
+      <div class="ephemeral-drawer__head">
+        <strong>Ephemeral Playlist (session only, zero login)</strong>
+        <div class="playlist-toolbar__group">
+          <button type="button" class="pill-btn active" id="playEphemeralBtn">Play Queue</button>
+          <button type="button" class="pill-btn" id="copyEphemeralLinkBtn">Copy Share Link</button>
+          <button type="button" class="pill-btn" id="clearEphemeralBtn">Clear Queue</button>
+        </div>
+      </div>
+      <p class="gallery-card__meta" id="ephemeralEmptyMsg">Click <strong>+ Queue</strong> on any song below to build a custom ephemeral playlist.</p>
+      <ol class="ephemeral-list" id="ephemeralList"></ol>
+    </div>
 
     <div class="controls-bar" id="galleryFilters" role="group" aria-label="Filter songs and cinema gallery"></div>
     <div class="gallery-grid" id="galleryGrid">
       <div class="readout">Loading Songs &amp; Cinema Gallery...</div>
+    </div>
+
+    <div class="playlist-deck" id="playlistDeck" hidden>
+      <div class="playlist-deck__inner">
+        <div class="playlist-deck__meta">
+          <div class="playlist-deck__title" id="deckTitle">Ready</div>
+          <div class="playlist-deck__sub" id="deckSub">Continuous Playlist</div>
+        </div>
+        <div class="playlist-deck__controls">
+          <button type="button" class="pill-btn" id="deckPrevBtn" title="Previous (P)">Prev</button>
+          <button type="button" class="pill-btn active" id="deckPlayBtn" title="Play/Pause (Space)">Play</button>
+          <button type="button" class="pill-btn" id="deckNextBtn" title="Next (N)">Next</button>
+          <button type="button" class="pill-btn active" id="deckAutoBtn" title="Auto-advance to next song">Auto-Next: ON</button>
+          <button type="button" class="pill-btn" id="deckShuffleBtn" title="Shuffle playback">Shuffle: OFF</button>
+          <button type="button" class="pill-btn" id="deckRepeatBtn" title="Repeat mode">Repeat: ALL</button>
+        </div>
+        <div class="playlist-deck__scrub">
+          <input type="range" id="deckSeek" min="0" max="1000" value="0" aria-label="Seek audio">
+          <span class="playlist-deck__time" id="deckTime">0:00 / 0:00</span>
+        </div>
+      </div>
+      <audio id="deckAudio" preload="none"></audio>
     </div>
 
     <div class="kpi-strip">
@@ -214,35 +268,302 @@ python3 -B scripts/reproduce_music_gate.py</pre>
 
     function initGallery(gallery) {
       const filtersEl = document.getElementById("galleryFilters");
+      const relFiltersEl = document.getElementById("releaseFilters");
       const gridEl = document.getElementById("galleryGrid");
       const items = gallery.items || [];
+      const byId = Object.fromEntries(items.map(it => [it.id, it]));
       const cats = ["All", ...Array.from(new Set(items.map(it => it.category)))];
+      const rels = ["All Releases", ...Array.from(new Set(items.map(it => it.release_label || "Pre-Alpha v0.1")))];
       let activeCat = "All";
+      let activeRel = "All Releases";
+
+      // Continuous Playlist & Ephemeral Queue State
+      const deckEl = document.getElementById("playlistDeck");
+      const deckAudio = document.getElementById("deckAudio");
+      const deckTitle = document.getElementById("deckTitle");
+      const deckSub = document.getElementById("deckSub");
+      const deckPlayBtn = document.getElementById("deckPlayBtn");
+      const deckPrevBtn = document.getElementById("deckPrevBtn");
+      const deckNextBtn = document.getElementById("deckNextBtn");
+      const deckAutoBtn = document.getElementById("deckAutoBtn");
+      const deckShuffleBtn = document.getElementById("deckShuffleBtn");
+      const deckRepeatBtn = document.getElementById("deckRepeatBtn");
+      const deckSeek = document.getElementById("deckSeek");
+      const deckTime = document.getElementById("deckTime");
+
+      const drawerEl = document.getElementById("ephemeralDrawer");
+      const toggleEphemeralBtn = document.getElementById("toggleEphemeralBtn");
+      const ephemeralCountEl = document.getElementById("ephemeralCount");
+      const ephemeralListEl = document.getElementById("ephemeralList");
+      const ephemeralEmptyEl = document.getElementById("ephemeralEmptyMsg");
+      const playAllShownBtn = document.getElementById("playAllShownBtn");
+      const playEphemeralBtn = document.getElementById("playEphemeralBtn");
+      const copyEphemeralLinkBtn = document.getElementById("copyEphemeralLinkBtn");
+      const clearEphemeralBtn = document.getElementById("clearEphemeralBtn");
+
+      const STORAGE_KEY = "platos_phonograph_ephemeral_queue_v1";
+      let ephemeralIds = [];
+      let activeQueueIds = [];
+      let activeQueueMode = "filtered";
+      let currentIdx = -1;
+      let autoNext = true;
+      let shuffleOn = false;
+      let repeatMode = "all"; // "all" | "one" | "off"
 
       function esc(s) {
         return String(s || "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[ch]));
       }
+      function fmtSec(sec) {
+        if (!isFinite(sec) || sec < 0) return "0:00";
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return m + ":" + (s < 10 ? "0" : "") + s;
+      }
+      function loadEphemeral() {
+        const hash = String(window.location.hash || "");
+        const m = hash.match(/playlist=([^&]+)/);
+        if (m && m[1]) {
+          const parsed = decodeURIComponent(m[1]).split(",").filter(id => byId[id] && byId[id].kind === "audio");
+          if (parsed.length) {
+            ephemeralIds = parsed;
+            drawerEl.hidden = false;
+            return;
+          }
+        }
+        try {
+          const raw = sessionStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const arr = JSON.parse(raw);
+            if (Array.isArray(arr)) {
+              ephemeralIds = arr.filter(id => byId[id] && byId[id].kind === "audio");
+            }
+          }
+        } catch (_e) {}
+      }
+      function saveEphemeral() {
+        try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(ephemeralIds)); } catch (_e) {}
+        ephemeralCountEl.textContent = String(ephemeralIds.length);
+        renderEphemeral();
+        updateCardStates();
+      }
+      function filteredItems() {
+        return items.filter(it => {
+          const catOk = activeCat === "All" || it.category === activeCat;
+          const relLbl = it.release_label || "Pre-Alpha v0.1";
+          const relOk = activeRel === "All Releases" || relLbl === activeRel;
+          return catOk && relOk;
+        });
+      }
+      function filteredAudioIds() {
+        return filteredItems().filter(it => it.kind === "audio").map(it => it.id);
+      }
+      function pauseInlineMedia(exceptEl) {
+        gridEl.querySelectorAll("audio, video").forEach(el => {
+          if (el !== exceptEl && !el.paused) {
+            try { el.pause(); } catch (_e) {}
+          }
+        });
+      }
+      function updateCardStates() {
+        const playingId = currentIdx >= 0 ? activeQueueIds[currentIdx] : null;
+        gridEl.querySelectorAll(".gallery-card").forEach(card => {
+          const id = card.dataset.id;
+          card.classList.toggle("is-playing", Boolean(playingId && id === playingId));
+          const qBtn = card.querySelector(".queue-toggle-btn");
+          if (qBtn) {
+            const inQ = ephemeralIds.includes(id);
+            qBtn.textContent = inQ ? "Queued (Remove)" : "+ Queue";
+            qBtn.classList.toggle("active", inQ);
+          }
+        });
+      }
+      function renderEphemeral() {
+        const playingId = currentIdx >= 0 ? activeQueueIds[currentIdx] : null;
+        ephemeralEmptyEl.hidden = ephemeralIds.length > 0;
+        ephemeralListEl.innerHTML = ephemeralIds.map((id, i) => {
+          const it = byId[id];
+          if (!it) return "";
+          const isCur = activeQueueMode === "ephemeral" && id === playingId;
+          return `<li class="ephemeral-item${isCur ? " is-current" : ""}">
+            <span><strong>${i + 1}.</strong> ${esc(it.title)} <span class="badge badge-nc">${esc(it.release_label || "Pre-Alpha v0.1")}</span></span>
+            <span class="ephemeral-item__btns">
+              <button type="button" class="pill-btn eph-play" data-idx="${i}">Play</button>
+              <button type="button" class="pill-btn eph-up" data-idx="${i}" ${i === 0 ? "disabled" : ""}>Up</button>
+              <button type="button" class="pill-btn eph-dn" data-idx="${i}" ${i === ephemeralIds.length - 1 ? "disabled" : ""}>Dn</button>
+              <button type="button" class="pill-btn eph-rm" data-idx="${i}">X</button>
+            </span>
+          </li>`;
+        }).join("");
+        ephemeralListEl.querySelectorAll(".eph-play").forEach(b => b.addEventListener("click", () => startQueue(ephemeralIds.slice(), "ephemeral", Number(b.dataset.idx))));
+        ephemeralListEl.querySelectorAll(".eph-up").forEach(b => b.addEventListener("click", () => {
+          const i = Number(b.dataset.idx);
+          if (i > 0) { [ephemeralIds[i - 1], ephemeralIds[i]] = [ephemeralIds[i], ephemeralIds[i - 1]]; saveEphemeral(); }
+        }));
+        ephemeralListEl.querySelectorAll(".eph-dn").forEach(b => b.addEventListener("click", () => {
+          const i = Number(b.dataset.idx);
+          if (i < ephemeralIds.length - 1) { [ephemeralIds[i + 1], ephemeralIds[i]] = [ephemeralIds[i], ephemeralIds[i + 1]]; saveEphemeral(); }
+        }));
+        ephemeralListEl.querySelectorAll(".eph-rm").forEach(b => b.addEventListener("click", () => {
+          ephemeralIds.splice(Number(b.dataset.idx), 1);
+          saveEphemeral();
+        }));
+      }
+      function playAtIndex(idx) {
+        if (!activeQueueIds.length || idx < 0 || idx >= activeQueueIds.length) return;
+        currentIdx = idx;
+        const it = byId[activeQueueIds[currentIdx]];
+        if (!it) return;
+        pauseInlineMedia(null);
+        deckEl.hidden = false;
+        document.body.classList.add("has-deck");
+        deckTitle.textContent = it.title;
+        const modeTag = activeQueueMode === "ephemeral" ? "Ephemeral Playlist" : ("Filtered: " + activeCat);
+        deckSub.textContent = `[${currentIdx + 1}/${activeQueueIds.length}] ${modeTag} · ${it.release_label || "Pre-Alpha v0.1"} · ${it.era}`;
+        if (deckAudio.src !== it.media_url) {
+          deckAudio.src = it.media_url;
+        }
+        deckAudio.play().catch(() => {});
+        deckPlayBtn.textContent = "Pause";
+        updateCardStates();
+        renderEphemeral();
+      }
+      function startQueue(ids, mode, startIdx) {
+        if (!ids.length) return;
+        activeQueueIds = ids;
+        activeQueueMode = mode;
+        playAtIndex(Math.max(0, Math.min(startIdx || 0, ids.length - 1)));
+      }
+      function stepTrack(delta) {
+        if (!activeQueueIds.length) {
+          const ids = filteredAudioIds();
+          if (ids.length) startQueue(ids, "filtered", 0);
+          return;
+        }
+        if (repeatMode === "one" && delta === 1) {
+          deckAudio.currentTime = 0;
+          deckAudio.play().catch(() => {});
+          return;
+        }
+        let nxt;
+        if (shuffleOn && activeQueueIds.length > 1) {
+          do { nxt = Math.floor(Math.random() * activeQueueIds.length); } while (nxt === currentIdx);
+        } else {
+          nxt = currentIdx + delta;
+          if (nxt >= activeQueueIds.length) {
+            if (repeatMode === "all") nxt = 0;
+            else { deckPlayBtn.textContent = "Play"; return; }
+          }
+          if (nxt < 0) nxt = activeQueueIds.length - 1;
+        }
+        playAtIndex(nxt);
+      }
+
+      deckAudio.addEventListener("ended", () => {
+        if (autoNext) stepTrack(1);
+        else deckPlayBtn.textContent = "Play";
+      });
+      deckAudio.addEventListener("play", () => { deckPlayBtn.textContent = "Pause"; });
+      deckAudio.addEventListener("pause", () => { deckPlayBtn.textContent = "Play"; });
+      deckAudio.addEventListener("timeupdate", () => {
+        const cur = deckAudio.currentTime || 0;
+        const dur = deckAudio.duration || 0;
+        deckTime.textContent = fmtSec(cur) + " / " + fmtSec(dur);
+        if (dur > 0) deckSeek.value = String(Math.round((cur / dur) * 1000));
+      });
+      deckSeek.addEventListener("input", () => {
+        const dur = deckAudio.duration || 0;
+        if (dur > 0) deckAudio.currentTime = (Number(deckSeek.value) / 1000) * dur;
+      });
+      deckPlayBtn.addEventListener("click", () => {
+        if (!deckAudio.src) {
+          const ids = filteredAudioIds();
+          if (ids.length) startQueue(ids, "filtered", 0);
+          return;
+        }
+        if (deckAudio.paused) deckAudio.play().catch(() => {});
+        else deckAudio.pause();
+      });
+      deckPrevBtn.addEventListener("click", () => stepTrack(-1));
+      deckNextBtn.addEventListener("click", () => stepTrack(1));
+      deckAutoBtn.addEventListener("click", () => {
+        autoNext = !autoNext;
+        deckAutoBtn.textContent = "Auto-Next: " + (autoNext ? "ON" : "OFF");
+        deckAutoBtn.classList.toggle("active", autoNext);
+      });
+      deckShuffleBtn.addEventListener("click", () => {
+        shuffleOn = !shuffleOn;
+        deckShuffleBtn.textContent = "Shuffle: " + (shuffleOn ? "ON" : "OFF");
+        deckShuffleBtn.classList.toggle("active", shuffleOn);
+      });
+      deckRepeatBtn.addEventListener("click", () => {
+        repeatMode = repeatMode === "all" ? "one" : (repeatMode === "one" ? "off" : "all");
+        deckRepeatBtn.textContent = "Repeat: " + repeatMode.toUpperCase();
+        deckRepeatBtn.classList.toggle("active", repeatMode !== "off");
+      });
+      document.addEventListener("keydown", e => {
+        if (deckEl.hidden) return;
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+        if (tag === "input" || tag === "textarea" || tag === "button") return;
+        if (e.code === "Space") { e.preventDefault(); deckPlayBtn.click(); }
+        else if (e.key === "n" || e.key === "N") stepTrack(1);
+        else if (e.key === "p" || e.key === "P") stepTrack(-1);
+      });
+
+      playAllShownBtn.addEventListener("click", () => {
+        const ids = filteredAudioIds();
+        if (ids.length) startQueue(ids, "filtered", 0);
+      });
+      toggleEphemeralBtn.addEventListener("click", () => {
+        drawerEl.hidden = !drawerEl.hidden;
+        toggleEphemeralBtn.classList.toggle("active", !drawerEl.hidden);
+      });
+      playEphemeralBtn.addEventListener("click", () => {
+        if (ephemeralIds.length) startQueue(ephemeralIds.slice(), "ephemeral", 0);
+      });
+      clearEphemeralBtn.addEventListener("click", () => {
+        ephemeralIds = [];
+        saveEphemeral();
+      });
+      copyEphemeralLinkBtn.addEventListener("click", () => {
+        if (!ephemeralIds.length) return;
+        const url = window.location.origin + window.location.pathname + "#playlist=" + encodeURIComponent(ephemeralIds.join(","));
+        window.history.replaceState(null, "", "#playlist=" + encodeURIComponent(ephemeralIds.join(",")));
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(() => {
+            copyEphemeralLinkBtn.textContent = "Link Copied";
+            setTimeout(() => { copyEphemeralLinkBtn.textContent = "Copy Share Link"; }, 1800);
+          }).catch(() => {});
+        }
+      });
 
       function render() {
-        const shown = activeCat === "All" ? items : items.filter(it => it.category === activeCat);
+        const shown = filteredItems();
         gridEl.innerHTML = shown.map(it => {
           const isVid = it.kind === "video";
           const ytId = it.youtube_id || "";
+          const relLbl = it.release_label || "Pre-Alpha v0.1";
+          const relBadgeClass = relLbl.toLowerCase().includes("alpha v0.2") ? "badge-pass" : "badge-nc";
           const mediaHtml = isVid
             ? (ytId
               ? `<div class="yt-slot" data-yt="${esc(ytId)}"><video controls preload="none" poster="${esc(it.poster_url)}"><source src="${esc(it.media_url)}" type="video/mp4"></video></div>`
               : `<video controls preload="none" poster="${esc(it.poster_url)}"><source src="${esc(it.media_url)}" type="video/mp4"></video>`)
-            : `<audio controls preload="none" src="${esc(it.media_url)}"></audio>`;
+            : `<audio controls preload="none" src="${esc(it.media_url)}" data-track-id="${esc(it.id)}"></audio>`;
+          const audioActions = isVid ? "" : `<div class="gallery-card__actions">
+              <button type="button" class="pill-btn play-from-here-btn" data-id="${esc(it.id)}">Play Continuous</button>
+              <button type="button" class="pill-btn queue-toggle-btn" data-id="${esc(it.id)}">+ Queue</button>
+            </div>`;
           const ytBtn = ytId ? `<button type="button" class="pill-btn yt-embed-btn" data-yt="${esc(ytId)}">Play YouTube Embed</button><a href="https://www.youtube.com/watch?v=${esc(ytId)}" target="_blank" rel="noopener noreferrer">YouTube</a>` : "";
           const masterLink = it.master_url ? `<a href="${esc(it.master_url)}" target="_blank" rel="noopener noreferrer">1080p Master (HF)</a>` : "";
-          return `<div class="gallery-card${isVid ? " featured" : ""}">
+          return `<div class="gallery-card${isVid ? " featured" : ""}" data-id="${esc(it.id)}">
             <div class="gallery-card__top">
               <span class="badge ${isVid ? "badge-pass" : "badge-nc"}">${esc(it.category)} &middot; ${esc(it.duration)}</span>
+              <span class="badge ${relBadgeClass}">${esc(relLbl)}</span>
               <span class="badge badge-nc">${esc(it.license)}</span>
             </div>
             <h4 class="gallery-card__title">${esc(it.title)}</h4>
             <p class="gallery-card__meta"><strong>${esc(it.era)}</strong> &middot; ${esc(it.meta)}</p>
             ${mediaHtml}
+            ${audioActions}
             <div class="gallery-card__links">
               ${ytBtn}
               <a href="${esc(it.page_url)}" target="_blank" rel="noopener noreferrer">Notes &amp; Lyrics</a>
@@ -251,6 +572,33 @@ python3 -B scripts/reproduce_music_gate.py</pre>
             </div>
           </div>`;
         }).join("");
+
+        gridEl.querySelectorAll(".play-from-here-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const ids = filteredAudioIds();
+            const idx = Math.max(0, ids.indexOf(btn.dataset.id));
+            startQueue(ids, "filtered", idx);
+          });
+        });
+        gridEl.querySelectorAll(".queue-toggle-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const id = btn.dataset.id;
+            const pos = ephemeralIds.indexOf(id);
+            if (pos >= 0) ephemeralIds.splice(pos, 1);
+            else ephemeralIds.push(id);
+            saveEphemeral();
+          });
+        });
+        // Clicking play on any inline <audio> card ALSO auto-advances via the continuous deck!
+        gridEl.querySelectorAll("audio[data-track-id]").forEach(au => {
+          au.addEventListener("play", () => {
+            const id = au.dataset.trackId;
+            au.pause();
+            const ids = filteredAudioIds();
+            const idx = Math.max(0, ids.indexOf(id));
+            startQueue(ids, "filtered", idx);
+          });
+        });
         gridEl.querySelectorAll(".yt-embed-btn").forEach(btn => {
           btn.addEventListener("click", () => {
             const id = btn.dataset.yt;
@@ -261,7 +609,22 @@ python3 -B scripts/reproduce_music_gate.py</pre>
             }
           });
         });
+        updateCardStates();
       }
+
+      rels.forEach(rel => {
+        const count = rel === "All Releases" ? items.length : items.filter(it => (it.release_label || "Pre-Alpha v0.1") === rel).length;
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "pill-btn" + (rel === "All Releases" ? " active" : "");
+        b.textContent = rel + " (" + count + ")";
+        b.addEventListener("click", () => {
+          activeRel = rel;
+          relFiltersEl.querySelectorAll(".pill-btn").forEach(x => x.classList.toggle("active", x === b));
+          render();
+        });
+        relFiltersEl.appendChild(b);
+      });
 
       cats.forEach(cat => {
         const count = cat === "All" ? items.length : items.filter(it => it.category === cat).length;
@@ -276,6 +639,9 @@ python3 -B scripts/reproduce_music_gate.py</pre>
         });
         filtersEl.appendChild(b);
       });
+
+      loadEphemeral();
+      saveEphemeral();
       render();
     }
 

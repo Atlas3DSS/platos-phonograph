@@ -1,6 +1,6 @@
 {
   "schema_version": "platos_phonograph_gallery_v1",
-  "updated_utc": "2026-12-18T21:40:38Z",
+  "updated_utc": "2026-12-18T23:25:00Z",
   "mandatory_label": "SYNTHETIC AND PLAUSIBLE ONLY (NOT A HISTORICAL RECORDING)",
   "license_notice": "All YuE2-3B sung audio and H3 cinema items stream from the strictly isolated CC BY-NC 4.0 showcase repository (Atlas3DSS/ancient-fable-songs-and-yue2-ledger-rft) attributing m-a-p/YuE2-3B and m-a-p/YuE2-Vae. Zero CC BY-NC media bytes are stored inside Apache-2.0 repositories.",
   "items": [
@@ -16,7 +16,9 @@
       "media_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/gujarati_haveli_cinema/gujarati_haveli_madhurashtakam_web_720p.mp4",
       "poster_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/gujarati_haveli_cinema/gujarati_haveli_youtube_thumbnail_1280x720.png",
       "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/gujarati_haveli_cinema/index.html",
-      "master_url": "https://huggingface.co/datasets/Atlas3D/ancient-fable-songs-and-yue2-ledger-rft/resolve/main/masters/GUJARATI_HAVELI_Madhurashtakam_Vaishnava_Jana_To_1080p_YouTube.mp4"
+      "master_url": "https://huggingface.co/datasets/Atlas3D/ancient-fable-songs-and-yue2-ledger-rft/resolve/main/masters/GUJARATI_HAVELI_Madhurashtakam_Vaishnava_Jana_To_1080p_YouTube.mp4",
+      "release": "pre-alpha-v0.1",
+      "release_label": "Pre-Alpha v0.1"
     },
     {
       "id": "cinema_kali_yuga_3m55",
@@ -30,7 +32,9 @@
       "media_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/kali_yuga_cinema/kali_yuga_classical_sanskrit_web_720p.mp4",
       "poster_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/kali_yuga_cinema/kali_yuga_youtube_thumbnail_1280x720.png",
       "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/kali_yuga_cinema/index.html",
-      "master_url": "https://huggingface.co/datasets/Atlas3D/ancient-fable-songs-and-yue2-ledger-rft/resolve/main/masters/KALI_YUGA_Classical_Sanskrit_Full_H3_1080p_YouTube.mp4"
+      "master_url": "https://huggingface.co/datasets/Atlas3D/ancient-fable-songs-and-yue2-ledger-rft/resolve/main/masters/KALI_YUGA_Classical_Sanskrit_Full_H3_1080p_YouTube.mp4",
+      "release": "pre-alpha-v0.1",
+      "release_label": "Pre-Alpha v0.1"
     },
     {
       "id": "cinema_beowulf_4m05",
@@ -44,7 +48,9 @@
       "media_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/beowulf_cinema/beowulf_old_english_ballad_web_720p.mp4",
       "poster_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/beowulf_cinema/beowulf_youtube_thumbnail_1280x720.png",
       "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/beowulf_cinema/index.html",
-      "master_url": "https://huggingface.co/datasets/Atlas3D/ancient-fable-songs-and-yue2-ledger-rft"
+      "master_url": "https://huggingface.co/datasets/Atlas3D/ancient-fable-songs-and-yue2-ledger-rft",
+      "release": "pre-alpha-v0.1",
+      "release_label": "Pre-Alpha v0.1"
     },
     {
       "id": "song_beowulf_prologue",
@@ -56,7 +62,9 @@
       "meta": "Anglo-Saxon 6-string oak lyre, solo baritone scop, 48 kHz stereo, 0 clipped.",
       "license": "CC BY-NC 4.0",
       "media_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track24_full_album/mp3/full01_old_english_beowulf.mp3",
-      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track24_full_album/index.html"
+      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track24_full_album/index.html",
+      "release": "pre-alpha-v0.1",
+      "release_label": "Pre-Alpha v0.1"
     },
     {
       "id": "song_reynaerde",
@@ -68,7 +76,9 @@
       "meta": "Medieval Flemish lute and singing cadence, 48 kHz stereo, 0 clipped.",
       "license": "CC BY-NC 4.0",
       "media_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track24_full_album/mp3/full02_middle_dutch_reynaerde.mp3",
-      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track24_full_album/index.html"
+      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track24_full_album/index.html",
+      "release": "pre-alpha-v0.1",
+      "release_label": "Pre-Alpha v0.1"
     },
     {
       "id": "song_tang_qieyun",
@@ -80,7 +90,9 @@
       "meta": "Guqin zither and bamboo xiao flute, 48 kHz stereo, 0 clipped.",
       "license": "CC BY-NC 4.0",
       "media_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track24_full_album/mp3/full03_tang_qieyun_poetry_suite.mp3",
-      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track24_full_album/index.html"
+      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track24_full_album/index.html",
+      "release": "pre-alpha-v0.1",
+      "release_label": "Pre-Alpha v0.1"
     },
     {
       "id": "song_kawi_majapahit",
@@ -92,7 +104,9 @@
       "meta": "Bhinneka Tunggal Ika with Javanese gamelan percussion, 48 kHz stereo, 0 clipped.",
       "license": "CC BY-NC 4.0",
       "media_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track24_full_album/mp3/full04_old_javanese_kawi_majapahit.mp3",
-      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track24_full_album/index.html"
+      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track24_full_album/index.html",
+      "release": "pre-alpha-v0.1",
+      "release_label": "Pre-Alpha v0.1"
     },
     {
       "id": "song_old_norse_edda",
@@ -104,7 +118,9 @@
       "meta": "Bowed tagelharpa drone and skaldic baritone, 48 kHz stereo, 0 clipped.",
       "license": "CC BY-NC 4.0",
       "media_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track24_full_album/mp3/full05_old_norse_edda_epic.mp3",
-      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track24_full_album/index.html"
+      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track24_full_album/index.html",
+      "release": "pre-alpha-v0.1",
+      "release_label": "Pre-Alpha v0.1"
     },
     {
       "id": "song_old_irish_pangur_ban",
@@ -116,7 +132,9 @@
       "meta": "Wire-strung Celtic harp and solo tenor, 48 kHz stereo, 0 clipped.",
       "license": "CC BY-NC 4.0",
       "media_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track24_full_album/mp3/full06_old_irish_pangur_ban_complete.mp3",
-      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track24_full_album/index.html"
+      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track24_full_album/index.html",
+      "release": "pre-alpha-v0.1",
+      "release_label": "Pre-Alpha v0.1"
     },
     {
       "id": "song_old_occitan",
@@ -128,7 +146,9 @@
       "meta": "Medieval lute and bowed vielle, 48 kHz stereo, 0 clipped.",
       "license": "CC BY-NC 4.0",
       "media_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track24_full_album/mp3/full07_old_occitan_troubadour_complete.mp3",
-      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track24_full_album/index.html"
+      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track24_full_album/index.html",
+      "release": "pre-alpha-v0.1",
+      "release_label": "Pre-Alpha v0.1"
     },
     {
       "id": "song_rigveda_nasadiya",
@@ -140,7 +160,9 @@
       "meta": "Tanpura drone and solo classical recitation, 48 kHz stereo, 0 clipped. Living shakha lineages are ground truth.",
       "license": "CC BY-NC 4.0",
       "media_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track25_vedic_indian_songs/mp3/veda01_rigveda_10_129_nasadiya_sukta.mp3",
-      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track25_vedic_indian_songs/index.html"
+      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track25_vedic_indian_songs/index.html",
+      "release": "pre-alpha-v0.1",
+      "release_label": "Pre-Alpha v0.1"
     },
     {
       "id": "song_rigveda_agni",
@@ -152,7 +174,9 @@
       "meta": "Solemn temple tanpura and acoustic hand percussion, 48 kHz stereo, 0 clipped.",
       "license": "CC BY-NC 4.0",
       "media_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track25_vedic_indian_songs/mp3/veda02_rigveda_1_1_agni_sukta.mp3",
-      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track25_vedic_indian_songs/index.html"
+      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track25_vedic_indian_songs/index.html",
+      "release": "pre-alpha-v0.1",
+      "release_label": "Pre-Alpha v0.1"
     },
     {
       "id": "song_upanishad_shanti",
@@ -164,7 +188,9 @@
       "meta": "Brihadaranyaka & Taittiriya Upanishad shanti mantra, 48 kHz stereo, 0 clipped.",
       "license": "CC BY-NC 4.0",
       "media_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track25_vedic_indian_songs/mp3/veda03_upanishad_shanti_asato_ma.mp3",
-      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track25_vedic_indian_songs/index.html"
+      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track25_vedic_indian_songs/index.html",
+      "release": "pre-alpha-v0.1",
+      "release_label": "Pre-Alpha v0.1"
     },
     {
       "id": "song_sangam_old_tamil",
@@ -176,7 +202,9 @@
       "meta": "Yaadhum oore yaavarum kelir with classical South Indian strings, 48 kHz stereo, 0 clipped.",
       "license": "CC BY-NC 4.0",
       "media_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track25_vedic_indian_songs/mp3/veda04_sangam_old_tamil_purananuru_tirukkural.mp3",
-      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track25_vedic_indian_songs/index.html"
+      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track25_vedic_indian_songs/index.html",
+      "release": "pre-alpha-v0.1",
+      "release_label": "Pre-Alpha v0.1"
     },
     {
       "id": "song_gita_meghaduta",
@@ -188,7 +216,9 @@
       "meta": "Bansuri flute and resonant baritone shloka setting, 48 kHz stereo, 0 clipped.",
       "license": "CC BY-NC 4.0",
       "media_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track25_vedic_indian_songs/mp3/veda05_classical_sanskrit_gita_meghaduta.mp3",
-      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track25_vedic_indian_songs/index.html"
+      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track25_vedic_indian_songs/index.html",
+      "release": "pre-alpha-v0.1",
+      "release_label": "Pre-Alpha v0.1"
     },
     {
       "id": "song_gujarati_haveli_bhajan",
@@ -200,7 +230,9 @@
       "meta": "Verified-Ledger Best-of-3 winner (85.33/100, r=+0.7509), bansuri, tanpura, harmonium & tabla, 0 clipped.",
       "license": "CC BY-NC 4.0",
       "media_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/gujarati_haveli_bhajan/gujarati_pushtimarg_madhurashtakam_vaishnava_jana_to_48k.mp3",
-      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/"
+      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/",
+      "release": "pre-alpha-v0.1",
+      "release_label": "Pre-Alpha v0.1"
     },
     {
       "id": "song_livignasco_alpine_folk",
@@ -212,7 +244,9 @@
       "meta": "Zero native Livignasco audio in training; grounded in documented DELT proverbs (stua, nef, fok), 0 clipped.",
       "license": "CC BY-NC 4.0",
       "media_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/livignasco_folk_song/livignasco_alpine_folk_song_yue2.mp3",
-      "page_url": "https://atlas3dss.github.io/ancient-script-and-voice-manifold-open-log/track26_livignasco_alpine_lombard/index.html"
+      "page_url": "https://atlas3dss.github.io/ancient-script-and-voice-manifold-open-log/track26_livignasco_alpine_lombard/index.html",
+      "release": "pre-alpha-v0.1",
+      "release_label": "Pre-Alpha v0.1"
     },
     {
       "id": "song_etruscan_liber_linteus",
@@ -224,7 +258,9 @@
       "meta": "Verified-Ledger Best-of-3 winner (54.37/100, trunc=False, 0 clipped), double-pipe subulo/aulos & bronze lituus; zero surviving Etruscan musical notation.",
       "license": "CC BY-NC 4.0",
       "media_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/etruscan_liber_linteus_chant/etruscan_liber_linteus_chant_yue2.mp3",
-      "page_url": "https://atlas3dss.github.io/ancient-script-and-voice-manifold-open-log/track27_etruscan_tyrsenian/index.html"
+      "page_url": "https://atlas3dss.github.io/ancient-script-and-voice-manifold-open-log/track27_etruscan_tyrsenian/index.html",
+      "release": "pre-alpha-v0.1",
+      "release_label": "Pre-Alpha v0.1"
     },
     {
       "id": "song_w28_01_ancient_greek_seikilos_delphic",
@@ -236,7 +272,9 @@
       "meta": "Verified-Ledger Best-of-3 winner (80.42/100, 0 clipped). Atomic instruments: 7-string Greek kithara (plucked_string), double-pipe aulos (double_reed), frame tympanum (struck_membrane).",
       "license": "CC BY-NC 4.0",
       "media_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/mp3/w28_01_ancient_greek_seikilos_delphic.mp3",
-      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/index.html#w28_01_ancient_greek_seikilos_delphic"
+      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/index.html#w28_01_ancient_greek_seikilos_delphic",
+      "release": "pre-alpha-v0.1",
+      "release_label": "Pre-Alpha v0.1"
     },
     {
       "id": "song_w28_02_hurrian_hymn_h6_ugarit",
@@ -248,7 +286,9 @@
       "meta": "Verified-Ledger Best-of-3 winner (56.09/100, 0 clipped). Atomic instruments: 9-string Mesopotamian sammum lyre (plucked_string), bronze finger cymbals (struck_idiophone), clay hand drum (struck_membrane).",
       "license": "CC BY-NC 4.0",
       "media_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/mp3/w28_02_hurrian_hymn_h6_ugarit.mp3",
-      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/index.html#w28_02_hurrian_hymn_h6_ugarit"
+      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/index.html#w28_02_hurrian_hymn_h6_ugarit",
+      "release": "pre-alpha-v0.1",
+      "release_label": "Pre-Alpha v0.1"
     },
     {
       "id": "song_w28_03_akkadian_gilgamesh_siduri",
@@ -260,7 +300,9 @@
       "meta": "Verified-Ledger Best-of-3 winner (54.49/100, 0 clipped). Atomic instruments: Mesopotamian balag arched harp (plucked_string), gi-gid reed flute (air_jet_flute), lilis bronze kettledrum (struck_membrane).",
       "license": "CC BY-NC 4.0",
       "media_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/mp3/w28_03_akkadian_gilgamesh_siduri.mp3",
-      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/index.html#w28_03_akkadian_gilgamesh_siduri"
+      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/index.html#w28_03_akkadian_gilgamesh_siduri",
+      "release": "pre-alpha-v0.1",
+      "release_label": "Pre-Alpha v0.1"
     },
     {
       "id": "song_w28_04_egyptian_harpers_song_intef",
@@ -272,7 +314,9 @@
       "meta": "Verified-Ledger Best-of-3 winner (52.25/100, 0 clipped). Atomic instruments: Egyptian arched benet harp (plucked_string), mat oblique reed flute (air_jet_flute), bronze sistrum & frame drum (struck_idiophone).",
       "license": "CC BY-NC 4.0",
       "media_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/mp3/w28_04_egyptian_harpers_song_intef.mp3",
-      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/index.html#w28_04_egyptian_harpers_song_intef"
+      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/index.html#w28_04_egyptian_harpers_song_intef",
+      "release": "pre-alpha-v0.1",
+      "release_label": "Pre-Alpha v0.1"
     },
     {
       "id": "song_w28_05_middle_english_sumer_is_icumen_in",
@@ -284,7 +328,9 @@
       "meta": "Verified-Ledger Best-of-3 winner (70.18/100, 0 clipped). Atomic instruments: medieval wooden vielle (bowed_string), wooden tabor pipe / recorder (air_jet_flute), medieval harp & tabor drum (plucked_and_struck).",
       "license": "CC BY-NC 4.0",
       "media_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/mp3/w28_05_middle_english_sumer_is_icumen_in.mp3",
-      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/index.html#w28_05_middle_english_sumer_is_icumen_in"
+      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/index.html#w28_05_middle_english_sumer_is_icumen_in",
+      "release": "pre-alpha-v0.1",
+      "release_label": "Pre-Alpha v0.1"
     },
     {
       "id": "song_w28_06_sumerian_enheduanna_inanna",
@@ -296,7 +342,9 @@
       "meta": "Verified-Ledger Best-of-3 winner (41.46/100, 0 clipped). Atomic instruments: Ur golden bull-headed lyre (plucked_string), Sumerian balag & tigi drums (struck_membrane), Sumerian reed pipe (double_reed).",
       "license": "CC BY-NC 4.0",
       "media_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/mp3/w28_06_sumerian_enheduanna_inanna.mp3",
-      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/index.html#w28_06_sumerian_enheduanna_inanna"
+      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/index.html#w28_06_sumerian_enheduanna_inanna",
+      "release": "pre-alpha-v0.1",
+      "release_label": "Pre-Alpha v0.1"
     },
     {
       "id": "song_w28_07_finnic_kalevala_runo1_kantele",
@@ -308,7 +356,9 @@
       "meta": "Verified-Ledger Best-of-3 winner (45.06/100, 0 clipped). Atomic instruments: 5-string carved spruce kantele (plucked_string), birchbark tuohitorvi horn (lip_reed), wooden frame hand pulse (struck_membrane).",
       "license": "CC BY-NC 4.0",
       "media_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/mp3/w28_07_finnic_kalevala_runo1_kantele.mp3",
-      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/index.html#w28_07_finnic_kalevala_runo1_kantele"
+      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/index.html#w28_07_finnic_kalevala_runo1_kantele",
+      "release": "pre-alpha-v0.1",
+      "release_label": "Pre-Alpha v0.1"
     },
     {
       "id": "song_track29_bengali_charyapada",
@@ -320,7 +370,9 @@
       "meta": "Tanpura, Bengal esraj, khol, pakhawaj & kartal (0 clipped; natural-ending winner + 91.45/100 Raga take on companion page; Eastern IA spoken LOO 5/5 +5.361 deg).",
       "license": "CC BY-NC 4.0",
       "media_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track29_bengali_charyapada_song/bengali_charyapada_natural_end.mp3",
-      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track29_bengali_charyapada_song/index.html"
+      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track29_bengali_charyapada_song/index.html",
+      "release": "pre-alpha-v0.1",
+      "release_label": "Pre-Alpha v0.1"
     },
     {
       "id": "song_w28_08_classical_persian_shahnameh_hafez",
@@ -332,7 +384,9 @@
       "meta": "Verified-Ledger Best-of-3 winner (97.18/100, 0 clipped). Atomic instruments: Persian oblique ney reed flute (air_jet_flute), bowed kamancheh spike fiddle (bowed_string), plucked Persian setar & daf frame drum (plucked_and_struck).",
       "license": "CC BY-NC 4.0",
       "media_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/mp3/w28_08_classical_persian_shahnameh_hafez.mp3",
-      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/index.html#w28_08_classical_persian_shahnameh_hafez"
+      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/index.html#w28_08_classical_persian_shahnameh_hafez",
+      "release": "pre-alpha-v0.1",
+      "release_label": "Pre-Alpha v0.1"
     },
     {
       "id": "song_w28_09_andalusian_arabic_lamma_bada",
@@ -344,7 +398,9 @@
       "meta": "Verified-Ledger Best-of-3 winner (50.62/100, 0 clipped). Atomic instruments: Arabian fretless wooden oud (plucked_string), Andalusian nay cane flute (air_jet_flute), plucked qanun zither & riq tambourine (plucked_and_struck).",
       "license": "CC BY-NC 4.0",
       "media_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/mp3/w28_09_andalusian_arabic_lamma_bada.mp3",
-      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/index.html#w28_09_andalusian_arabic_lamma_bada"
+      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/index.html#w28_09_andalusian_arabic_lamma_bada",
+      "release": "pre-alpha-v0.1",
+      "release_label": "Pre-Alpha v0.1"
     },
     {
       "id": "song_w28_10_classical_armenian_vahagn_grabar",
@@ -356,7 +412,9 @@
       "meta": "Verified-Ledger Best-of-3 winner (97.65/100, 0 clipped). Atomic instruments: apricot-wood double-reed duduk (double_reed), Armenian plucked kanon zither (plucked_string), double-headed wooden dhol drum (struck_membrane).",
       "license": "CC BY-NC 4.0",
       "media_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/mp3/w28_10_classical_armenian_vahagn_grabar.mp3",
-      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/index.html#w28_10_classical_armenian_vahagn_grabar"
+      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/index.html#w28_10_classical_armenian_vahagn_grabar",
+      "release": "pre-alpha-v0.1",
+      "release_label": "Pre-Alpha v0.1"
     },
     {
       "id": "song_w28_11_heian_japanese_kokinshu_gagaku",
@@ -368,7 +426,9 @@
       "meta": "Verified-Ledger Best-of-3 winner (33.09/100, 0 clipped). Atomic instruments: bamboo ryuteki transverse flute (air_jet_flute), 17-pipe sho bamboo mouth organ (free_reed), 4-string gagaku biwa lute & kakko drum (plucked_and_struck).",
       "license": "CC BY-NC 4.0",
       "media_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/mp3/w28_11_heian_japanese_kokinshu_gagaku.mp3",
-      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/index.html#w28_11_heian_japanese_kokinshu_gagaku"
+      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/index.html#w28_11_heian_japanese_kokinshu_gagaku",
+      "release": "pre-alpha-v0.1",
+      "release_label": "Pre-Alpha v0.1"
     },
     {
       "id": "song_w28_12_old_welsh_y_gododdin_aneirin",
@@ -380,7 +440,9 @@
       "meta": "Verified-Ledger Best-of-3 winner (75.05/100, 0 clipped). Atomic instruments: 6-string bowed Welsh crwth lyre (bowed_string), single-reed Welsh pibgorn hornpipe (single_reed), Celtic horsehair telyn harp & bronze carnyx horn (plucked_and_lip_reed).",
       "license": "CC BY-NC 4.0",
       "media_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/mp3/w28_12_old_welsh_y_gododdin_aneirin.mp3",
-      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/index.html#w28_12_old_welsh_y_gododdin_aneirin"
+      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/index.html#w28_12_old_welsh_y_gododdin_aneirin",
+      "release": "pre-alpha-v0.1",
+      "release_label": "Pre-Alpha v0.1"
     },
     {
       "id": "song_w28_13_medieval_latin_carmina_burana_codex",
@@ -392,7 +454,9 @@
       "meta": "Verified-Ledger Best-of-3 winner (86.63/100, 0 clipped). Atomic instruments: wooden medieval double-reed shawm (double_reed), bowed wheel-fiddle / vielle (bowed_string), boxwood recorder & nakers kettledrums (air_jet_and_struck).",
       "license": "CC BY-NC 4.0",
       "media_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/mp3/w28_13_medieval_latin_carmina_burana_codex.mp3",
-      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/index.html#w28_13_medieval_latin_carmina_burana_codex"
+      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/index.html#w28_13_medieval_latin_carmina_burana_codex",
+      "release": "pre-alpha-v0.1",
+      "release_label": "Pre-Alpha v0.1"
     },
     {
       "id": "song_w28_14_classical_geez_ethiopian_qene_begena",
@@ -404,7 +468,9 @@
       "meta": "Verified-Ledger Best-of-3 winner (45.49/100, 0 clipped). Atomic instruments: 10-string Ethiopian begena box lyre (plucked_buzzing_bridge), bamboo washint end-blown flute (air_jet_flute), kebero double-headed drum & tsenatsil sistrum (struck_membrane_and_idiophone).",
       "license": "CC BY-NC 4.0",
       "media_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/mp3/w28_14_classical_geez_ethiopian_qene_begena.mp3",
-      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/index.html#w28_14_classical_geez_ethiopian_qene_begena"
+      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/index.html#w28_14_classical_geez_ethiopian_qene_begena",
+      "release": "pre-alpha-v0.1",
+      "release_label": "Pre-Alpha v0.1"
     },
     {
       "id": "song_w28_15_classical_swahili_al_inkishafi",
@@ -416,7 +482,9 @@
       "meta": "Verified-Ledger Best-of-3 winner (98.54/100, 0 clipped). Atomic instruments: East African coastal udi lute (plucked_string), Swahili nzumari double-reed oboe (double_reed), msondo hand drum & siwa ceremonial horn (struck_and_lip_reed).",
       "license": "CC BY-NC 4.0",
       "media_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/mp3/w28_15_classical_swahili_al_inkishafi.mp3",
-      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/index.html#w28_15_classical_swahili_al_inkishafi"
+      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/index.html#w28_15_classical_swahili_al_inkishafi",
+      "release": "pre-alpha-v0.1",
+      "release_label": "Pre-Alpha v0.1"
     },
     {
       "id": "song_w28_16_old_mongolian_secret_history_morin_khuur",
@@ -428,7 +496,9 @@
       "meta": "Verified-Ledger Best-of-3 winner (53.18/100, 0 clipped). Atomic instruments: 2-string bowed morin khuur horsehead fiddle (bowed_string), wooden tsuur end-blown steppe pipe (air_jet_flute), 2-string plucked tovshuur lute & frame drum (plucked_and_struck).",
       "license": "CC BY-NC 4.0",
       "media_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/mp3/w28_16_old_mongolian_secret_history_morin_khuur.mp3",
-      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/index.html#w28_16_old_mongolian_secret_history_morin_khuur"
+      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/index.html#w28_16_old_mongolian_secret_history_morin_khuur",
+      "release": "pre-alpha-v0.1",
+      "release_label": "Pre-Alpha v0.1"
     },
     {
       "id": "song_w28_17_old_tibetan_milarepa_songs",
@@ -440,7 +510,9 @@
       "meta": "Verified-Ledger Best-of-3 winner (92.19/100, 0 clipped). Atomic instruments: 6-string Himalayan dramyin lute (plucked_string), Tibetan gyaling double-reed shawm (double_reed), long brass dungchen horn & damaru hand drum (lip_reed_and_struck).",
       "license": "CC BY-NC 4.0",
       "media_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/mp3/w28_17_old_tibetan_milarepa_songs.mp3",
-      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/index.html#w28_17_old_tibetan_milarepa_songs"
+      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/index.html#w28_17_old_tibetan_milarepa_songs",
+      "release": "pre-alpha-v0.1",
+      "release_label": "Pre-Alpha v0.1"
     },
     {
       "id": "song_w28_18_middle_georgian_rustaveli_panther_skin",
@@ -452,7 +524,9 @@
       "meta": "Verified-Ledger Best-of-3 winner (43.88/100, 0 clipped). Atomic instruments: 3-string Georgian panduri lute (plucked_string), Georgian salamuri reed flute (air_jet_flute), Georgian doli drum & modal male bass drone (struck_membrane_and_vocal_drone).",
       "license": "CC BY-NC 4.0",
       "media_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/mp3/w28_18_middle_georgian_rustaveli_panther_skin.mp3",
-      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/index.html#w28_18_middle_georgian_rustaveli_panther_skin"
+      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/index.html#w28_18_middle_georgian_rustaveli_panther_skin",
+      "release": "pre-alpha-v0.1",
+      "release_label": "Pre-Alpha v0.1"
     },
     {
       "id": "song_w28_19_galician_portuguese_cantigas_santa_maria",
@@ -464,7 +538,9 @@
       "meta": "Verified-Ledger Best-of-3 winner (93.81/100, 0 clipped). Atomic instruments: medieval Iberian bowed rabel / vielle (bowed_string), wooden chirimia double-reed shawm (double_reed), medieval citola lute & pandeiro frame drum (plucked_and_struck).",
       "license": "CC BY-NC 4.0",
       "media_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/mp3/w28_19_galician_portuguese_cantigas_santa_maria.mp3",
-      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/index.html#w28_19_galician_portuguese_cantigas_santa_maria"
+      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/index.html#w28_19_galician_portuguese_cantigas_santa_maria",
+      "release": "pre-alpha-v0.1",
+      "release_label": "Pre-Alpha v0.1"
     },
     {
       "id": "song_w28_20_old_korean_hyangga_silla_gayageum",
@@ -476,7 +552,9 @@
       "meta": "Verified-Ledger Best-of-3 winner (93.28/100, 0 clipped). Atomic instruments: 12-string silk Korean gayageum zither (plucked_string), bamboo daegeum transverse flute with cheong membrane (air_jet_plus_buzzing_membrane), bamboo piri double-reed & janggu hourglass drum (double_reed_and_struck).",
       "license": "CC BY-NC 4.0",
       "media_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/mp3/w28_20_old_korean_hyangga_silla_gayageum.mp3",
-      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/index.html#w28_20_old_korean_hyangga_silla_gayageum"
+      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/index.html#w28_20_old_korean_hyangga_silla_gayageum",
+      "release": "pre-alpha-v0.1",
+      "release_label": "Pre-Alpha v0.1"
     },
     {
       "id": "w28_21_old_turkic_orkhon_kul_tigin",
@@ -488,7 +566,9 @@
       "meta": "Verified-Ledger Best-of-3 winner (49.177/100, Eb_minor, 0 clipped, Wave 4). Instruments: 2-string steppe dombra lute, horsehair bowed qobyz fiddle. Synthetic and plausible only (not a historical recording).",
       "license": "CC BY-NC 4.0",
       "media_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/mp3/w28_21_old_turkic_orkhon_kul_tigin.mp3",
-      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/index.html#w28_21_old_turkic_orkhon_kul_tigin"
+      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/index.html#w28_21_old_turkic_orkhon_kul_tigin",
+      "release": "pre-alpha-v0.1",
+      "release_label": "Pre-Alpha v0.1"
     },
     {
       "id": "w28_22_old_khmer_angkor_reamker",
@@ -500,7 +580,9 @@
       "meta": "Verified-Ledger Best-of-3 winner (68.414/100, D_minor, 0 clipped, Wave 4). Instruments: roneat ek bamboo xylophone, sralai quadruple-reed Khmer oboe. Synthetic and plausible only (not a historical recording).",
       "license": "CC BY-NC 4.0",
       "media_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/mp3/w28_22_old_khmer_angkor_reamker.mp3",
-      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/index.html#w28_22_old_khmer_angkor_reamker"
+      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/index.html#w28_22_old_khmer_angkor_reamker",
+      "release": "pre-alpha-v0.1",
+      "release_label": "Pre-Alpha v0.1"
     },
     {
       "id": "w28_23_old_east_slavic_tale_of_igor",
@@ -512,7 +594,9 @@
       "meta": "Verified-Ledger Best-of-3 winner (36.269/100, E_minor, 0 clipped, Wave 4). Instruments: wooden Slavic gusli psaltery, 3-string bowed Slavic gudok. Synthetic and plausible only (not a historical recording).",
       "license": "CC BY-NC 4.0",
       "media_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/mp3/w28_23_old_east_slavic_tale_of_igor.mp3",
-      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/index.html#w28_23_old_east_slavic_tale_of_igor"
+      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/index.html#w28_23_old_east_slavic_tale_of_igor",
+      "release": "pre-alpha-v0.1",
+      "release_label": "Pre-Alpha v0.1"
     },
     {
       "id": "w28_24_middle_high_german_walther_palastinalied",
@@ -524,7 +608,9 @@
       "meta": "Verified-Ledger Best-of-3 winner (91.104/100, D_minor, 0 clipped, Wave 4). Instruments: medieval German bowed fidel / vielle, medieval plucked lute. Synthetic and plausible only (not a historical recording).",
       "license": "CC BY-NC 4.0",
       "media_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/mp3/w28_24_middle_high_german_walther_palastinalied.mp3",
-      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/index.html#w28_24_middle_high_german_walther_palastinalied"
+      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/index.html#w28_24_middle_high_german_walther_palastinalied",
+      "release": "pre-alpha-v0.1",
+      "release_label": "Pre-Alpha v0.1"
     },
     {
       "id": "w28_25_classical_quechua_inca_harawi",
@@ -536,7 +622,9 @@
       "meta": "Verified-Ledger Best-of-3 winner (52.666/100, D_major, 0 clipped, Wave 4). Instruments: Andean notched bamboo quena flute, siku double-row bamboo panpipes. Synthetic and plausible only (not a historical recording).",
       "license": "CC BY-NC 4.0",
       "media_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/mp3/w28_25_classical_quechua_inca_harawi.mp3",
-      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/index.html#w28_25_classical_quechua_inca_harawi"
+      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/index.html#w28_25_classical_quechua_inca_harawi",
+      "release": "pre-alpha-v0.1",
+      "release_label": "Pre-Alpha v0.1"
     },
     {
       "id": "w28_26_archaic_baltic_lithuanian_daina",
@@ -548,7 +636,9 @@
       "meta": "Verified-Ledger Best-of-3 winner (73.344/100, C_major, 0 clipped, Wave 4). Instruments: 9-string carved wooden kankles zither, Lithuanian birbyne single-reed pipe. Synthetic and plausible only (not a historical recording).",
       "license": "CC BY-NC 4.0",
       "media_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/mp3/w28_26_archaic_baltic_lithuanian_daina.mp3",
-      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/index.html#w28_26_archaic_baltic_lithuanian_daina"
+      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/index.html#w28_26_archaic_baltic_lithuanian_daina",
+      "release": "pre-alpha-v0.1",
+      "release_label": "Pre-Alpha v0.1"
     },
     {
       "id": "w28_27_classical_nahuatl_nezahualcoyotl_flower_song",
@@ -560,8 +650,11 @@
       "meta": "Verified-Ledger Best-of-3 winner (97.177/100, D_minor, 0 clipped, Wave 4). Instruments: carved wooden teponaztli two-tone slit drum, upright wooden huehuetl skin drum. Synthetic and plausible only (not a historical recording).",
       "license": "CC BY-NC 4.0",
       "media_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/mp3/w28_27_classical_nahuatl_nezahualcoyotl_flower_song.mp3",
-      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/index.html#w28_27_classical_nahuatl_nezahualcoyotl_flower_song"
+      "page_url": "https://atlas3dss.github.io/ancient-fable-songs-and-yue2-ledger-rft/track28_ancient_world_archive/index.html#w28_27_classical_nahuatl_nezahualcoyotl_flower_song",
+      "release": "pre-alpha-v0.1",
+      "release_label": "Pre-Alpha v0.1"
     }
   ],
-  "count": 46
+  "count": 46,
+  "prealpha_postmortem_url": "data/prealpha-postmortem.json"
 }
