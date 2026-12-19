@@ -402,7 +402,7 @@ python3 -B scripts/reproduce_music_gate.py</pre>
           const relLbl = it.release_label || "Pre-Alpha v0.1";
           const relOk = activeRel === "All Releases" || relLbl === activeRel;
           return catOk && relOk;
-        });
+        }).sort((a, b) => (a.kind === "video" ? 1 : 0) - (b.kind === "video" ? 1 : 0));
       }
       function filteredAudioIds() {
         return filteredItems().filter(it => it.kind === "audio").map(it => it.id);
