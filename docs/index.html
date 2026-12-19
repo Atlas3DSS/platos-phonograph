@@ -51,19 +51,19 @@
     <p>Hit <strong>Play All Shown</strong> or click <strong>Play</strong> on any track to listen continuously without stopping (auto-advances straight to the next song). Click <strong>+ Queue</strong> on any card to assemble a session-only <strong>Ephemeral Playlist</strong> with shareable hash links. All audio streams on demand (<code>preload="none"</code>, zero media bytes stored on this host) from the license-isolated <code>CC BY-NC 4.0</code> showcase repository (<code>Atlas3DSS/ancient-fable-songs-and-yue2-ledger-rft</code>, attributing <code>m-a-p/YuE2-3B</code> and <code>m-a-p/YuE2-Vae</code>).</p>
 
     <details class="postmortem-box" id="prealphaPostmortem">
-      <summary>Pre-Alpha v0.1 Modernity Path-Lock Postmortem (Why All 20 Archive Songs Sounded Too Modern and How Alpha v0.2 Fixes It)</summary>
-      <p><strong>Finding (verified acoustically across 20 archive winners, zero KV-cache or seed-bleed bug found in <code>YuE2Pipeline</code>):</strong> All 46 current items are preserved intact as <code>Pre-Alpha v0.1</code> so listeners can compare before and after. Four interacting root causes locked Pre-Alpha v0.1 into a modern 12-TET minor folk-ballad basin (tonic-aligned chroma cosine <strong>0.8837</strong>, 20-band spectral timbre cosine <strong>0.9961</strong>, Krumhansl-Schmuckler 12-TET minor correlation median <strong>0.821</strong>, off-12-TET deviation <strong>15.73 cents</strong>, major 3rd mass <strong>0.044</strong>, tritone mass <strong>0.046</strong>):</p>
+      <summary>Pre-Alpha v0.1 Modernity Path-Lock Postmortem &amp; Alpha v0.2 Lossless 27-Song Paired A/B Delta (All 4 Hard Gates PASS)</summary>
+      <p><strong>Finding (verified acoustically across all 27 archive tracks on lossless 48 kHz FLAC, zero KV-cache or seed-bleed bug found in <code>YuE2Pipeline</code>):</strong> All 46 prior items remain intact as <code>Pre-Alpha v0.1</code> beside all 30 <code>Alpha v0.2 (De-Modernized)</code> tracks (3 pilots + full 27-culture archive) so listeners can compare before and after in either mobile MP3 or <strong>Lossless 48 kHz FLAC</strong>.</p>
       <ul>
-        <li><strong>Prompt and target-key collapse:</strong> 20 of 20 archive songs targeted minor keys (10 Dm, 4 Em, 4 Am, 2 Cm) inside a narrow 64 to 96 BPM ballad band.</li>
-        <li><strong>Pop ballad template collapse:</strong> every song stamped a modern <code>[Intro] [Verse 1] [Chorus] [Verse 2] [Chorus] [Outro]</code> structure across 20 unrelated historical cultures.</li>
-        <li><strong>1982 Western minor gate:</strong> our Best-of-3 selector awarded 45 of 100 points from modern Krumhansl-Schmuckler 12-TET major/minor profiles, discarding non-tertian, modal, microtonal, or noisy ritual takes.</li>
-        <li><strong>Global model prior:</strong> left on auto CoT planning, YuE2-3B snaps back to modern pop-folk harmony. Alpha v0.2 breaks all four locks via explicit historical ABC score injection, diverse modes/meters/dissonance, an anti-modernity modal gate, and a Subspace Parliamentarian watching <code>(I - P_prior) P_req</code> holes. <a href="data/prealpha-postmortem.json">Read raw postmortem JSON</a>.</li>
+        <li><strong>Pre-Alpha v0.1 Path-Lock Root Causes:</strong> 26 of 27 archive songs targeted minor keys (64 to 96 BPM), 27 of 27 stamped modern <code>[Intro] [Verse 1] [Chorus] [Verse 2] [Chorus] [Outro]</code> ballad framing, and the Best-of-3 selector rewarded 1982 Krumhansl-Schmuckler 12-TET minor correlation (median <strong>0.7784</strong>, pairwise chroma cosine <strong>0.8915</strong>, non-minor <code>b2+M3+#4</code> mass <strong>0.1653</strong>).</li>
+        <li><strong>Alpha v0.2 Measured Paired Delta (Lossless 48 kHz FLAC, N = 27, frozen YuE2-3B weights):</strong> Explicit deterministic chord-free historical ABC injection (27 modes, 10 meters from 2/4 to 10/8, 56 to 138 BPM, zero pop headers, anti-modernity gate) passed <strong>4 of 4 pre-registered kill gates</strong>: KS modern-minor median dropped <strong>0.7784 to 0.5901</strong> (paired delta <strong>-0.1615</strong>, 24 of 27 lower, Wilcoxon <code>p = 3.20e-7</code>); 351-pair chroma cosine dropped <strong>0.8915 to 0.7579</strong>; non-minor <code>b2+M3+#4</code> mass tripled <strong>3.07x</strong> (0.1653 to 0.5076); 27 of 27 unclipped (min 96.0s).</li>
+        <li><strong>Honest Codec Ceiling &amp; Lossless-Before-Projection Rule:</strong> 20-band spectral timbre cosine stayed locked at <strong>0.9957 to 0.9953</strong> (isolating the studio-sheen ceiling of frozen <code>YuE2-Vae</code> for our upcoming modal-physics codec). All training, feature extraction, and projection now enforce lossless WAV/FLAC prior to projection; toggle <strong>Lossless 48kHz FLAC</strong> in the toolbar below for uncompressed playback on studio monitors or headphones. <a href="data/prealpha-postmortem.json">Pre-Alpha Postmortem JSON</a> &middot; <a href="data/alpha-v0p2-delta.json">Alpha v0.2 Lossless 27-Song Delta JSON</a>.</li>
       </ul>
     </details>
 
     <div class="playlist-toolbar">
       <div class="playlist-toolbar__group" id="releaseFilters" role="group" aria-label="Filter by release"></div>
       <div class="playlist-toolbar__group">
+        <button type="button" class="pill-btn" id="audioQualityBtn" title="Switch between mobile MP3 and Lossless 48kHz FLAC streaming">Audio: MP3 (Mobile)</button>
         <button type="button" class="pill-btn active" id="playAllShownBtn">Play All Shown</button>
         <button type="button" class="pill-btn" id="toggleEphemeralBtn">Ephemeral Playlist (<span id="ephemeralCount">0</span>)</button>
       </div>
@@ -100,6 +100,7 @@
           <button type="button" class="pill-btn active" id="deckAutoBtn" title="Auto-advance to next song">Auto-Next: ON</button>
           <button type="button" class="pill-btn" id="deckShuffleBtn" title="Shuffle playback">Shuffle: OFF</button>
           <button type="button" class="pill-btn" id="deckRepeatBtn" title="Repeat mode">Repeat: ALL</button>
+          <button type="button" class="pill-btn" id="deckQualityBtn" title="Toggle Lossless 48kHz FLAC vs Mobile MP3">MP3</button>
         </div>
         <div class="playlist-deck__scrub">
           <input type="range" id="deckSeek" min="0" max="1000" value="0" aria-label="Seek audio">
@@ -288,6 +289,8 @@ python3 -B scripts/reproduce_music_gate.py</pre>
       const deckAutoBtn = document.getElementById("deckAutoBtn");
       const deckShuffleBtn = document.getElementById("deckShuffleBtn");
       const deckRepeatBtn = document.getElementById("deckRepeatBtn");
+      const deckQualityBtn = document.getElementById("deckQualityBtn");
+      const audioQualityBtn = document.getElementById("audioQualityBtn");
       const deckSeek = document.getElementById("deckSeek");
       const deckTime = document.getElementById("deckTime");
 
@@ -309,6 +312,50 @@ python3 -B scripts/reproduce_music_gate.py</pre>
       let autoNext = true;
       let shuffleOn = false;
       let repeatMode = "all"; // "all" | "one" | "off"
+      let preferLossless = false;
+      try { preferLossless = localStorage.getItem("platos_phonograph_flac_v1") === "1"; } catch (_e) {}
+
+      function trackAudioUrl(it) {
+        return (preferLossless && it && it.flac_url) ? it.flac_url : (it ? it.media_url : "");
+      }
+      function syncQualityButtons() {
+        const label = preferLossless ? "Audio: FLAC (Lossless 48kHz)" : "Audio: MP3 (Mobile)";
+        if (audioQualityBtn) {
+          audioQualityBtn.textContent = label;
+          audioQualityBtn.classList.toggle("active", preferLossless);
+        }
+        if (deckQualityBtn) {
+          deckQualityBtn.textContent = preferLossless ? "FLAC 48k" : "MP3";
+          deckQualityBtn.classList.toggle("active", preferLossless);
+        }
+      }
+      function toggleAudioQuality() {
+        preferLossless = !preferLossless;
+        try { localStorage.setItem("platos_phonograph_flac_v1", preferLossless ? "1" : "0"); } catch (_e) {}
+        syncQualityButtons();
+        // Live-swap deck stream at current timestamp if currently loaded!
+        if (currentIdx >= 0 && activeQueueIds[currentIdx]) {
+          const it = byId[activeQueueIds[currentIdx]];
+          const newUrl = trackAudioUrl(it);
+          if (newUrl && deckAudio.src !== newUrl) {
+            const wasPlaying = !deckAudio.paused;
+            const pos = deckAudio.currentTime || 0;
+            deckAudio.src = newUrl;
+            deckAudio.addEventListener("loadedmetadata", function onMeta() {
+              deckAudio.removeEventListener("loadedmetadata", onMeta);
+              try { if (pos > 0 && isFinite(deckAudio.duration)) deckAudio.currentTime = Math.min(pos, deckAudio.duration - 0.5); } catch (_e) {}
+              if (wasPlaying) deckAudio.play().catch(() => {});
+            });
+            const fmtTag = (preferLossless && it.flac_url) ? "FLAC 48kHz" : "MP3";
+            const modeTag = activeQueueMode === "ephemeral" ? "Ephemeral Playlist" : ("Filtered: " + activeCat);
+            deckSub.textContent = `[${currentIdx + 1}/${activeQueueIds.length}] ${modeTag} · ${fmtTag} · ${it.release_label || "Pre-Alpha v0.1"} · ${it.era}`;
+          }
+        }
+        render();
+      }
+      if (audioQualityBtn) audioQualityBtn.addEventListener("click", toggleAudioQuality);
+      if (deckQualityBtn) deckQualityBtn.addEventListener("click", toggleAudioQuality);
+      syncQualityButtons();
 
       function esc(s) {
         return String(s || "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[ch]));
@@ -418,9 +465,11 @@ python3 -B scripts/reproduce_music_gate.py</pre>
         document.body.classList.add("has-deck");
         deckTitle.textContent = it.title;
         const modeTag = activeQueueMode === "ephemeral" ? "Ephemeral Playlist" : ("Filtered: " + activeCat);
-        deckSub.textContent = `[${currentIdx + 1}/${activeQueueIds.length}] ${modeTag} · ${it.release_label || "Pre-Alpha v0.1"} · ${it.era}`;
-        if (deckAudio.src !== it.media_url) {
-          deckAudio.src = it.media_url;
+        const targetUrl = trackAudioUrl(it);
+        const fmtTag = (preferLossless && it.flac_url) ? "FLAC 48kHz" : "MP3";
+        deckSub.textContent = `[${currentIdx + 1}/${activeQueueIds.length}] ${modeTag} · ${fmtTag} · ${it.release_label || "Pre-Alpha v0.1"} · ${it.era}`;
+        if (deckAudio.src !== targetUrl) {
+          deckAudio.src = targetUrl;
         }
         deckAudio.play().catch(() => {});
         deckPlayBtn.textContent = "Pause";
@@ -547,17 +596,19 @@ python3 -B scripts/reproduce_music_gate.py</pre>
             ? (ytId
               ? `<div class="yt-slot" data-yt="${esc(ytId)}"><video controls preload="none" poster="${esc(it.poster_url)}"><source src="${esc(it.media_url)}" type="video/mp4"></video></div>`
               : `<video controls preload="none" poster="${esc(it.poster_url)}"><source src="${esc(it.media_url)}" type="video/mp4"></video>`)
-            : `<audio controls preload="none" src="${esc(it.media_url)}" data-track-id="${esc(it.id)}"></audio>`;
+            : `<audio controls preload="none" src="${esc(trackAudioUrl(it))}" data-track-id="${esc(it.id)}"></audio>`;
           const audioActions = isVid ? "" : `<div class="gallery-card__actions">
               <button type="button" class="pill-btn play-from-here-btn" data-id="${esc(it.id)}">Play Continuous</button>
               <button type="button" class="pill-btn queue-toggle-btn" data-id="${esc(it.id)}">+ Queue</button>
             </div>`;
           const ytBtn = ytId ? `<button type="button" class="pill-btn yt-embed-btn" data-yt="${esc(ytId)}">Play YouTube Embed</button><a href="https://www.youtube.com/watch?v=${esc(ytId)}" target="_blank" rel="noopener noreferrer">YouTube</a>` : "";
+          const flacLink = it.flac_url ? `<a href="${esc(it.flac_url)}" target="_blank" rel="noopener noreferrer">Lossless FLAC (48kHz)</a>` : "";
           const masterLink = it.master_url ? `<a href="${esc(it.master_url)}" target="_blank" rel="noopener noreferrer">1080p Master (HF)</a>` : "";
           return `<div class="gallery-card${isVid ? " featured" : ""}" data-id="${esc(it.id)}">
             <div class="gallery-card__top">
               <span class="badge ${isVid ? "badge-pass" : "badge-nc"}">${esc(it.category)} &middot; ${esc(it.duration)}</span>
               <span class="badge ${relBadgeClass}">${esc(relLbl)}</span>
+              ${it.flac_url ? `<span class="badge badge-pass">FLAC 48k</span>` : ""}
               <span class="badge badge-nc">${esc(it.license)}</span>
             </div>
             <h4 class="gallery-card__title">${esc(it.title)}</h4>
@@ -568,6 +619,7 @@ python3 -B scripts/reproduce_music_gate.py</pre>
               ${ytBtn}
               <a href="${esc(it.page_url)}" target="_blank" rel="noopener noreferrer">Notes &amp; Lyrics</a>
               <a href="${esc(it.media_url)}" target="_blank" rel="noopener noreferrer">Direct ${isVid ? "MP4" : "MP3"}</a>
+              ${flacLink}
               ${masterLink}
             </div>
           </div>`;
