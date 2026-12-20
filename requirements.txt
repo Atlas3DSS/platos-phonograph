@@ -1,0 +1,5 @@
+# Core runtime and offline verification dependencies (Python >=3.10)
+numpy>=1.24.0,<3.0.0
+
+# Optional media rendering dependency (only for scripts/render_x_thread_gifs.py):
+# Pillow>=10.0.0,<13.0.0
