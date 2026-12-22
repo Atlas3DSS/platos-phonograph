@@ -1,0 +1,918 @@
+{
+  "schema": "exp12_w10_12_diphthong_visc_subspace_falsifier/v1",
+  "created_utc": "2026-12-22T03:52:12Z",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "stimulus_counts": {
+    "t1": 144,
+    "t2": 48,
+    "t3": 96,
+    "t4_full": 96,
+    "t4_silent": 96,
+    "t4_center": 96,
+    "t4_undershoot": 24
+  },
+  "speakers_f0_hz": [
+    110.0,
+    145.0,
+    185.0,
+    220.0
+  ],
+  "durations_ms": [
+    180,
+    240,
+    320,
+    420
+  ],
+  "encoders": {
+    "raw_logmel_80": {
+      "encoder": "raw_logmel_80",
+      "toggle_off_diff": 0.0,
+      "layers": {
+        "0": {
+          "dim": 80,
+          "t1_factorial": {
+            "dct0_mean_acc": 0.5556,
+            "dct1_mean_acc": 0.4375,
+            "dct1_diff_acc": 0.7847,
+            "subspace_cos_dct0_vs_dct1": {
+              "max_principal_cos": 0.3361,
+              "mean_principal_cos": 0.1895,
+              "random_null_max_cos": 0.2699
+            },
+            "erase_dct0_keep_dct1": {
+              "erase_acc_before": 0.5556,
+              "erase_acc_after_proj": 0.3681,
+              "target_acc_before": 0.4375,
+              "target_acc_after_erasure": 0.375
+            },
+            "erase_dct1_keep_dct0": {
+              "erase_acc_before": 0.4375,
+              "erase_acc_after_proj": 0.3056,
+              "target_acc_before": 0.5556,
+              "target_acc_after_erasure": 0.5278
+            }
+          },
+          "t2_curvature": {
+            "dct2_mean_acc": 0.6458,
+            "subspace_cos_dct0_vs_dct2": {
+              "max_principal_cos": 0.3038,
+              "mean_principal_cos": 0.2149,
+              "random_null_max_cos": 0.2699
+            },
+            "subspace_cos_dct1_vs_dct2": {
+              "max_principal_cos": 0.7264,
+              "mean_principal_cos": 0.3905,
+              "random_null_max_cos": 0.2699
+            }
+          },
+          "t3_time_reversal_mirror_twin": {
+            "dir_acc_mean_pooled": 0.5417,
+            "dir_acc_temporal_diff": 1.0,
+            "cls6_acc_mean_pooled": 0.4062,
+            "cls6_acc_temporal_diff": 0.8229
+          },
+          "t4_strange_silent_center_and_gay_undershoot": {
+            "mean_only_base_M": {
+              "full_acc": 0.5104,
+              "strange_silent_center_zs_acc": 0.3646,
+              "static_center_only_zs_acc": 0.2604,
+              "gay_undershoot_zs_acc": 0.4167
+            },
+            "phase_space_M_plus_TM": {
+              "full_acc": 0.8958,
+              "strange_silent_center_zs_acc": 0.7708,
+              "static_center_only_zs_acc": 0.3646,
+              "gay_undershoot_zs_acc": 0.625
+            }
+          }
+        }
+      }
+    },
+    "atlas_ears_45m_conformer": {
+      "encoder": "atlas_ears_45m_conformer",
+      "toggle_off_diff": 0.0,
+      "layers": {
+        "0": {
+          "dim": 384,
+          "t1_factorial": {
+            "dct0_mean_acc": 0.8125,
+            "dct1_mean_acc": 0.9583,
+            "dct1_diff_acc": 0.8472,
+            "subspace_cos_dct0_vs_dct1": {
+              "max_principal_cos": 0.3637,
+              "mean_principal_cos": 0.1816,
+              "random_null_max_cos": 0.1284
+            },
+            "erase_dct0_keep_dct1": {
+              "erase_acc_before": 0.8125,
+              "erase_acc_after_proj": 0.2639,
+              "target_acc_before": 0.9583,
+              "target_acc_after_erasure": 0.9583
+            },
+            "erase_dct1_keep_dct0": {
+              "erase_acc_before": 0.9583,
+              "erase_acc_after_proj": 0.2847,
+              "target_acc_before": 0.8125,
+              "target_acc_after_erasure": 0.7986
+            }
+          },
+          "t2_curvature": {
+            "dct2_mean_acc": 1.0,
+            "subspace_cos_dct0_vs_dct2": {
+              "max_principal_cos": 0.2495,
+              "mean_principal_cos": 0.1126,
+              "random_null_max_cos": 0.1284
+            },
+            "subspace_cos_dct1_vs_dct2": {
+              "max_principal_cos": 0.6924,
+              "mean_principal_cos": 0.3089,
+              "random_null_max_cos": 0.1284
+            }
+          },
+          "t3_time_reversal_mirror_twin": {
+            "dir_acc_mean_pooled": 0.9896,
+            "dir_acc_temporal_diff": 1.0,
+            "cls6_acc_mean_pooled": 0.9792,
+            "cls6_acc_temporal_diff": 0.9896
+          },
+          "t4_strange_silent_center_and_gay_undershoot": {
+            "mean_only_base_M": {
+              "full_acc": 0.9167,
+              "strange_silent_center_zs_acc": 0.3125,
+              "static_center_only_zs_acc": 0.2083,
+              "gay_undershoot_zs_acc": 0.5417
+            },
+            "phase_space_M_plus_TM": {
+              "full_acc": 0.9062,
+              "strange_silent_center_zs_acc": 0.7396,
+              "static_center_only_zs_acc": 0.3542,
+              "gay_undershoot_zs_acc": 0.4167
+            }
+          }
+        },
+        "2": {
+          "dim": 384,
+          "t1_factorial": {
+            "dct0_mean_acc": 0.8125,
+            "dct1_mean_acc": 0.9722,
+            "dct1_diff_acc": 0.8264,
+            "subspace_cos_dct0_vs_dct1": {
+              "max_principal_cos": 0.291,
+              "mean_principal_cos": 0.1313,
+              "random_null_max_cos": 0.1284
+            },
+            "erase_dct0_keep_dct1": {
+              "erase_acc_before": 0.8125,
+              "erase_acc_after_proj": 0.4653,
+              "target_acc_before": 0.9722,
+              "target_acc_after_erasure": 0.9792
+            },
+            "erase_dct1_keep_dct0": {
+              "erase_acc_before": 0.9722,
+              "erase_acc_after_proj": 0.2847,
+              "target_acc_before": 0.8125,
+              "target_acc_after_erasure": 0.8125
+            }
+          },
+          "t2_curvature": {
+            "dct2_mean_acc": 1.0,
+            "subspace_cos_dct0_vs_dct2": {
+              "max_principal_cos": 0.2522,
+              "mean_principal_cos": 0.1158,
+              "random_null_max_cos": 0.1284
+            },
+            "subspace_cos_dct1_vs_dct2": {
+              "max_principal_cos": 0.3526,
+              "mean_principal_cos": 0.1651,
+              "random_null_max_cos": 0.1284
+            }
+          },
+          "t3_time_reversal_mirror_twin": {
+            "dir_acc_mean_pooled": 1.0,
+            "dir_acc_temporal_diff": 1.0,
+            "cls6_acc_mean_pooled": 0.9792,
+            "cls6_acc_temporal_diff": 1.0
+          },
+          "t4_strange_silent_center_and_gay_undershoot": {
+            "mean_only_base_M": {
+              "full_acc": 0.9167,
+              "strange_silent_center_zs_acc": 0.6562,
+              "static_center_only_zs_acc": 0.3958,
+              "gay_undershoot_zs_acc": 0.7083
+            },
+            "phase_space_M_plus_TM": {
+              "full_acc": 0.8646,
+              "strange_silent_center_zs_acc": 0.6771,
+              "static_center_only_zs_acc": 0.1979,
+              "gay_undershoot_zs_acc": 0.5417
+            }
+          }
+        },
+        "4": {
+          "dim": 384,
+          "t1_factorial": {
+            "dct0_mean_acc": 0.7569,
+            "dct1_mean_acc": 0.9722,
+            "dct1_diff_acc": 0.9028,
+            "subspace_cos_dct0_vs_dct1": {
+              "max_principal_cos": 0.3988,
+              "mean_principal_cos": 0.1994,
+              "random_null_max_cos": 0.1284
+            },
+            "erase_dct0_keep_dct1": {
+              "erase_acc_before": 0.7569,
+              "erase_acc_after_proj": 0.2361,
+              "target_acc_before": 0.9722,
+              "target_acc_after_erasure": 0.9722
+            },
+            "erase_dct1_keep_dct0": {
+              "erase_acc_before": 0.9722,
+              "erase_acc_after_proj": 0.3958,
+              "target_acc_before": 0.7569,
+              "target_acc_after_erasure": 0.7292
+            }
+          },
+          "t2_curvature": {
+            "dct2_mean_acc": 1.0,
+            "subspace_cos_dct0_vs_dct2": {
+              "max_principal_cos": 0.3116,
+              "mean_principal_cos": 0.1471,
+              "random_null_max_cos": 0.1284
+            },
+            "subspace_cos_dct1_vs_dct2": {
+              "max_principal_cos": 0.2716,
+              "mean_principal_cos": 0.1762,
+              "random_null_max_cos": 0.1284
+            }
+          },
+          "t3_time_reversal_mirror_twin": {
+            "dir_acc_mean_pooled": 1.0,
+            "dir_acc_temporal_diff": 1.0,
+            "cls6_acc_mean_pooled": 1.0,
+            "cls6_acc_temporal_diff": 1.0
+          },
+          "t4_strange_silent_center_and_gay_undershoot": {
+            "mean_only_base_M": {
+              "full_acc": 0.8854,
+              "strange_silent_center_zs_acc": 0.4688,
+              "static_center_only_zs_acc": 0.3021,
+              "gay_undershoot_zs_acc": 0.7083
+            },
+            "phase_space_M_plus_TM": {
+              "full_acc": 0.9062,
+              "strange_silent_center_zs_acc": 0.5729,
+              "static_center_only_zs_acc": 0.1771,
+              "gay_undershoot_zs_acc": 0.625
+            }
+          }
+        },
+        "6": {
+          "dim": 384,
+          "t1_factorial": {
+            "dct0_mean_acc": 0.8611,
+            "dct1_mean_acc": 0.9722,
+            "dct1_diff_acc": 0.9236,
+            "subspace_cos_dct0_vs_dct1": {
+              "max_principal_cos": 0.2912,
+              "mean_principal_cos": 0.1518,
+              "random_null_max_cos": 0.1284
+            },
+            "erase_dct0_keep_dct1": {
+              "erase_acc_before": 0.8611,
+              "erase_acc_after_proj": 0.3125,
+              "target_acc_before": 0.9722,
+              "target_acc_after_erasure": 0.9722
+            },
+            "erase_dct1_keep_dct0": {
+              "erase_acc_before": 0.9722,
+              "erase_acc_after_proj": 0.5556,
+              "target_acc_before": 0.8611,
+              "target_acc_after_erasure": 0.8472
+            }
+          },
+          "t2_curvature": {
+            "dct2_mean_acc": 1.0,
+            "subspace_cos_dct0_vs_dct2": {
+              "max_principal_cos": 0.2462,
+              "mean_principal_cos": 0.119,
+              "random_null_max_cos": 0.1284
+            },
+            "subspace_cos_dct1_vs_dct2": {
+              "max_principal_cos": 0.3066,
+              "mean_principal_cos": 0.1306,
+              "random_null_max_cos": 0.1284
+            }
+          },
+          "t3_time_reversal_mirror_twin": {
+            "dir_acc_mean_pooled": 1.0,
+            "dir_acc_temporal_diff": 1.0,
+            "cls6_acc_mean_pooled": 1.0,
+            "cls6_acc_temporal_diff": 1.0
+          },
+          "t4_strange_silent_center_and_gay_undershoot": {
+            "mean_only_base_M": {
+              "full_acc": 0.9062,
+              "strange_silent_center_zs_acc": 0.4583,
+              "static_center_only_zs_acc": 0.3125,
+              "gay_undershoot_zs_acc": 0.7083
+            },
+            "phase_space_M_plus_TM": {
+              "full_acc": 0.8958,
+              "strange_silent_center_zs_acc": 0.5729,
+              "static_center_only_zs_acc": 0.4375,
+              "gay_undershoot_zs_acc": 0.6667
+            }
+          }
+        },
+        "8": {
+          "dim": 384,
+          "t1_factorial": {
+            "dct0_mean_acc": 0.7569,
+            "dct1_mean_acc": 0.9653,
+            "dct1_diff_acc": 0.9514,
+            "subspace_cos_dct0_vs_dct1": {
+              "max_principal_cos": 0.3639,
+              "mean_principal_cos": 0.1989,
+              "random_null_max_cos": 0.1284
+            },
+            "erase_dct0_keep_dct1": {
+              "erase_acc_before": 0.7569,
+              "erase_acc_after_proj": 0.4861,
+              "target_acc_before": 0.9653,
+              "target_acc_after_erasure": 0.9722
+            },
+            "erase_dct1_keep_dct0": {
+              "erase_acc_before": 0.9653,
+              "erase_acc_after_proj": 0.3958,
+              "target_acc_before": 0.7569,
+              "target_acc_after_erasure": 0.7847
+            }
+          },
+          "t2_curvature": {
+            "dct2_mean_acc": 1.0,
+            "subspace_cos_dct0_vs_dct2": {
+              "max_principal_cos": 0.2526,
+              "mean_principal_cos": 0.1352,
+              "random_null_max_cos": 0.1284
+            },
+            "subspace_cos_dct1_vs_dct2": {
+              "max_principal_cos": 0.2584,
+              "mean_principal_cos": 0.1798,
+              "random_null_max_cos": 0.1284
+            }
+          },
+          "t3_time_reversal_mirror_twin": {
+            "dir_acc_mean_pooled": 1.0,
+            "dir_acc_temporal_diff": 1.0,
+            "cls6_acc_mean_pooled": 1.0,
+            "cls6_acc_temporal_diff": 1.0
+          },
+          "t4_strange_silent_center_and_gay_undershoot": {
+            "mean_only_base_M": {
+              "full_acc": 0.9062,
+              "strange_silent_center_zs_acc": 0.6458,
+              "static_center_only_zs_acc": 0.375,
+              "gay_undershoot_zs_acc": 0.625
+            },
+            "phase_space_M_plus_TM": {
+              "full_acc": 0.9271,
+              "strange_silent_center_zs_acc": 0.6771,
+              "static_center_only_zs_acc": 0.3438,
+              "gay_undershoot_zs_acc": 0.625
+            }
+          }
+        },
+        "10": {
+          "dim": 384,
+          "t1_factorial": {
+            "dct0_mean_acc": 0.7986,
+            "dct1_mean_acc": 0.9653,
+            "dct1_diff_acc": 0.9306,
+            "subspace_cos_dct0_vs_dct1": {
+              "max_principal_cos": 0.366,
+              "mean_principal_cos": 0.1575,
+              "random_null_max_cos": 0.1284
+            },
+            "erase_dct0_keep_dct1": {
+              "erase_acc_before": 0.7986,
+              "erase_acc_after_proj": 0.4236,
+              "target_acc_before": 0.9653,
+              "target_acc_after_erasure": 0.9653
+            },
+            "erase_dct1_keep_dct0": {
+              "erase_acc_before": 0.9653,
+              "erase_acc_after_proj": 0.4931,
+              "target_acc_before": 0.7986,
+              "target_acc_after_erasure": 0.7778
+            }
+          },
+          "t2_curvature": {
+            "dct2_mean_acc": 1.0,
+            "subspace_cos_dct0_vs_dct2": {
+              "max_principal_cos": 0.1921,
+              "mean_principal_cos": 0.0864,
+              "random_null_max_cos": 0.1284
+            },
+            "subspace_cos_dct1_vs_dct2": {
+              "max_principal_cos": 0.1834,
+              "mean_principal_cos": 0.1156,
+              "random_null_max_cos": 0.1284
+            }
+          },
+          "t3_time_reversal_mirror_twin": {
+            "dir_acc_mean_pooled": 1.0,
+            "dir_acc_temporal_diff": 1.0,
+            "cls6_acc_mean_pooled": 1.0,
+            "cls6_acc_temporal_diff": 1.0
+          },
+          "t4_strange_silent_center_and_gay_undershoot": {
+            "mean_only_base_M": {
+              "full_acc": 0.9062,
+              "strange_silent_center_zs_acc": 0.4792,
+              "static_center_only_zs_acc": 0.3958,
+              "gay_undershoot_zs_acc": 0.4583
+            },
+            "phase_space_M_plus_TM": {
+              "full_acc": 0.9375,
+              "strange_silent_center_zs_acc": 0.5104,
+              "static_center_only_zs_acc": 0.4688,
+              "gay_undershoot_zs_acc": 0.4583
+            }
+          }
+        },
+        "12": {
+          "dim": 384,
+          "t1_factorial": {
+            "dct0_mean_acc": 0.7986,
+            "dct1_mean_acc": 0.9653,
+            "dct1_diff_acc": 0.9653,
+            "subspace_cos_dct0_vs_dct1": {
+              "max_principal_cos": 0.3274,
+              "mean_principal_cos": 0.1582,
+              "random_null_max_cos": 0.1284
+            },
+            "erase_dct0_keep_dct1": {
+              "erase_acc_before": 0.7986,
+              "erase_acc_after_proj": 0.2639,
+              "target_acc_before": 0.9653,
+              "target_acc_after_erasure": 0.9583
+            },
+            "erase_dct1_keep_dct0": {
+              "erase_acc_before": 0.9653,
+              "erase_acc_after_proj": 0.2917,
+              "target_acc_before": 0.7986,
+              "target_acc_after_erasure": 0.7847
+            }
+          },
+          "t2_curvature": {
+            "dct2_mean_acc": 1.0,
+            "subspace_cos_dct0_vs_dct2": {
+              "max_principal_cos": 0.2546,
+              "mean_principal_cos": 0.1444,
+              "random_null_max_cos": 0.1284
+            },
+            "subspace_cos_dct1_vs_dct2": {
+              "max_principal_cos": 0.2693,
+              "mean_principal_cos": 0.1346,
+              "random_null_max_cos": 0.1284
+            }
+          },
+          "t3_time_reversal_mirror_twin": {
+            "dir_acc_mean_pooled": 1.0,
+            "dir_acc_temporal_diff": 1.0,
+            "cls6_acc_mean_pooled": 1.0,
+            "cls6_acc_temporal_diff": 0.9896
+          },
+          "t4_strange_silent_center_and_gay_undershoot": {
+            "mean_only_base_M": {
+              "full_acc": 0.9479,
+              "strange_silent_center_zs_acc": 0.4167,
+              "static_center_only_zs_acc": 0.375,
+              "gay_undershoot_zs_acc": 0.5417
+            },
+            "phase_space_M_plus_TM": {
+              "full_acc": 0.9375,
+              "strange_silent_center_zs_acc": 0.4167,
+              "static_center_only_zs_acc": 0.4479,
+              "gay_undershoot_zs_acc": 0.4583
+            }
+          }
+        }
+      }
+    },
+    "whisper_small_en": {
+      "encoder": "whisper_small_en",
+      "toggle_off_diff": 0.0,
+      "layers": {
+        "0": {
+          "dim": 768,
+          "t1_factorial": {
+            "dct0_mean_acc": 1.0,
+            "dct1_mean_acc": 0.6111,
+            "dct1_diff_acc": 0.8403,
+            "subspace_cos_dct0_vs_dct1": {
+              "max_principal_cos": 0.3772,
+              "mean_principal_cos": 0.2016,
+              "random_null_max_cos": 0.0942
+            },
+            "erase_dct0_keep_dct1": {
+              "erase_acc_before": 1.0,
+              "erase_acc_after_proj": 0.3403,
+              "target_acc_before": 0.6111,
+              "target_acc_after_erasure": 0.4792
+            },
+            "erase_dct1_keep_dct0": {
+              "erase_acc_before": 0.6111,
+              "erase_acc_after_proj": 0.2986,
+              "target_acc_before": 1.0,
+              "target_acc_after_erasure": 1.0
+            }
+          },
+          "t2_curvature": {
+            "dct2_mean_acc": 0.6667,
+            "subspace_cos_dct0_vs_dct2": {
+              "max_principal_cos": 0.3724,
+              "mean_principal_cos": 0.1869,
+              "random_null_max_cos": 0.0942
+            },
+            "subspace_cos_dct1_vs_dct2": {
+              "max_principal_cos": 0.5353,
+              "mean_principal_cos": 0.3403,
+              "random_null_max_cos": 0.0942
+            }
+          },
+          "t3_time_reversal_mirror_twin": {
+            "dir_acc_mean_pooled": 0.9896,
+            "dir_acc_temporal_diff": 1.0,
+            "cls6_acc_mean_pooled": 0.75,
+            "cls6_acc_temporal_diff": 1.0
+          },
+          "t4_strange_silent_center_and_gay_undershoot": {
+            "mean_only_base_M": {
+              "full_acc": 0.8333,
+              "strange_silent_center_zs_acc": 0.4167,
+              "static_center_only_zs_acc": 0.5417,
+              "gay_undershoot_zs_acc": 0.8333
+            },
+            "phase_space_M_plus_TM": {
+              "full_acc": 1.0,
+              "strange_silent_center_zs_acc": 0.8646,
+              "static_center_only_zs_acc": 0.7396,
+              "gay_undershoot_zs_acc": 0.75
+            }
+          }
+        },
+        "2": {
+          "dim": 768,
+          "t1_factorial": {
+            "dct0_mean_acc": 1.0,
+            "dct1_mean_acc": 0.9375,
+            "dct1_diff_acc": 0.9375,
+            "subspace_cos_dct0_vs_dct1": {
+              "max_principal_cos": 0.1597,
+              "mean_principal_cos": 0.083,
+              "random_null_max_cos": 0.0942
+            },
+            "erase_dct0_keep_dct1": {
+              "erase_acc_before": 1.0,
+              "erase_acc_after_proj": 0.5833,
+              "target_acc_before": 0.9375,
+              "target_acc_after_erasure": 0.9306
+            },
+            "erase_dct1_keep_dct0": {
+              "erase_acc_before": 0.9375,
+              "erase_acc_after_proj": 0.3889,
+              "target_acc_before": 1.0,
+              "target_acc_after_erasure": 1.0
+            }
+          },
+          "t2_curvature": {
+            "dct2_mean_acc": 1.0,
+            "subspace_cos_dct0_vs_dct2": {
+              "max_principal_cos": 0.1844,
+              "mean_principal_cos": 0.1106,
+              "random_null_max_cos": 0.0942
+            },
+            "subspace_cos_dct1_vs_dct2": {
+              "max_principal_cos": 0.3203,
+              "mean_principal_cos": 0.2888,
+              "random_null_max_cos": 0.0942
+            }
+          },
+          "t3_time_reversal_mirror_twin": {
+            "dir_acc_mean_pooled": 1.0,
+            "dir_acc_temporal_diff": 1.0,
+            "cls6_acc_mean_pooled": 1.0,
+            "cls6_acc_temporal_diff": 1.0
+          },
+          "t4_strange_silent_center_and_gay_undershoot": {
+            "mean_only_base_M": {
+              "full_acc": 0.9375,
+              "strange_silent_center_zs_acc": 0.8333,
+              "static_center_only_zs_acc": 0.8229,
+              "gay_undershoot_zs_acc": 0.7917
+            },
+            "phase_space_M_plus_TM": {
+              "full_acc": 1.0,
+              "strange_silent_center_zs_acc": 0.8854,
+              "static_center_only_zs_acc": 0.7917,
+              "gay_undershoot_zs_acc": 0.875
+            }
+          }
+        },
+        "4": {
+          "dim": 768,
+          "t1_factorial": {
+            "dct0_mean_acc": 1.0,
+            "dct1_mean_acc": 0.9167,
+            "dct1_diff_acc": 1.0,
+            "subspace_cos_dct0_vs_dct1": {
+              "max_principal_cos": 0.2517,
+              "mean_principal_cos": 0.111,
+              "random_null_max_cos": 0.0942
+            },
+            "erase_dct0_keep_dct1": {
+              "erase_acc_before": 1.0,
+              "erase_acc_after_proj": 0.3958,
+              "target_acc_before": 0.9167,
+              "target_acc_after_erasure": 0.9167
+            },
+            "erase_dct1_keep_dct0": {
+              "erase_acc_before": 0.9167,
+              "erase_acc_after_proj": 0.4097,
+              "target_acc_before": 1.0,
+              "target_acc_after_erasure": 1.0
+            }
+          },
+          "t2_curvature": {
+            "dct2_mean_acc": 1.0,
+            "subspace_cos_dct0_vs_dct2": {
+              "max_principal_cos": 0.1975,
+              "mean_principal_cos": 0.1032,
+              "random_null_max_cos": 0.0942
+            },
+            "subspace_cos_dct1_vs_dct2": {
+              "max_principal_cos": 0.3601,
+              "mean_principal_cos": 0.206,
+              "random_null_max_cos": 0.0942
+            }
+          },
+          "t3_time_reversal_mirror_twin": {
+            "dir_acc_mean_pooled": 1.0,
+            "dir_acc_temporal_diff": 1.0,
+            "cls6_acc_mean_pooled": 1.0,
+            "cls6_acc_temporal_diff": 1.0
+          },
+          "t4_strange_silent_center_and_gay_undershoot": {
+            "mean_only_base_M": {
+              "full_acc": 1.0,
+              "strange_silent_center_zs_acc": 0.8229,
+              "static_center_only_zs_acc": 0.8333,
+              "gay_undershoot_zs_acc": 0.9583
+            },
+            "phase_space_M_plus_TM": {
+              "full_acc": 1.0,
+              "strange_silent_center_zs_acc": 0.8021,
+              "static_center_only_zs_acc": 0.8542,
+              "gay_undershoot_zs_acc": 0.9167
+            }
+          }
+        },
+        "6": {
+          "dim": 768,
+          "t1_factorial": {
+            "dct0_mean_acc": 0.9722,
+            "dct1_mean_acc": 0.9514,
+            "dct1_diff_acc": 1.0,
+            "subspace_cos_dct0_vs_dct1": {
+              "max_principal_cos": 0.3872,
+              "mean_principal_cos": 0.2109,
+              "random_null_max_cos": 0.0942
+            },
+            "erase_dct0_keep_dct1": {
+              "erase_acc_before": 0.9722,
+              "erase_acc_after_proj": 0.5139,
+              "target_acc_before": 0.9514,
+              "target_acc_after_erasure": 0.9583
+            },
+            "erase_dct1_keep_dct0": {
+              "erase_acc_before": 0.9514,
+              "erase_acc_after_proj": 0.4097,
+              "target_acc_before": 0.9722,
+              "target_acc_after_erasure": 0.9722
+            }
+          },
+          "t2_curvature": {
+            "dct2_mean_acc": 1.0,
+            "subspace_cos_dct0_vs_dct2": {
+              "max_principal_cos": 0.2006,
+              "mean_principal_cos": 0.0925,
+              "random_null_max_cos": 0.0942
+            },
+            "subspace_cos_dct1_vs_dct2": {
+              "max_principal_cos": 0.3799,
+              "mean_principal_cos": 0.2162,
+              "random_null_max_cos": 0.0942
+            }
+          },
+          "t3_time_reversal_mirror_twin": {
+            "dir_acc_mean_pooled": 1.0,
+            "dir_acc_temporal_diff": 1.0,
+            "cls6_acc_mean_pooled": 1.0,
+            "cls6_acc_temporal_diff": 1.0
+          },
+          "t4_strange_silent_center_and_gay_undershoot": {
+            "mean_only_base_M": {
+              "full_acc": 1.0,
+              "strange_silent_center_zs_acc": 0.625,
+              "static_center_only_zs_acc": 0.7396,
+              "gay_undershoot_zs_acc": 0.9583
+            },
+            "phase_space_M_plus_TM": {
+              "full_acc": 0.9896,
+              "strange_silent_center_zs_acc": 0.625,
+              "static_center_only_zs_acc": 0.9062,
+              "gay_undershoot_zs_acc": 0.875
+            }
+          }
+        },
+        "8": {
+          "dim": 768,
+          "t1_factorial": {
+            "dct0_mean_acc": 0.9722,
+            "dct1_mean_acc": 0.9514,
+            "dct1_diff_acc": 1.0,
+            "subspace_cos_dct0_vs_dct1": {
+              "max_principal_cos": 0.2177,
+              "mean_principal_cos": 0.1348,
+              "random_null_max_cos": 0.0942
+            },
+            "erase_dct0_keep_dct1": {
+              "erase_acc_before": 0.9722,
+              "erase_acc_after_proj": 0.5139,
+              "target_acc_before": 0.9514,
+              "target_acc_after_erasure": 0.9583
+            },
+            "erase_dct1_keep_dct0": {
+              "erase_acc_before": 0.9514,
+              "erase_acc_after_proj": 0.4375,
+              "target_acc_before": 0.9722,
+              "target_acc_after_erasure": 0.9722
+            }
+          },
+          "t2_curvature": {
+            "dct2_mean_acc": 1.0,
+            "subspace_cos_dct0_vs_dct2": {
+              "max_principal_cos": 0.1779,
+              "mean_principal_cos": 0.0812,
+              "random_null_max_cos": 0.0942
+            },
+            "subspace_cos_dct1_vs_dct2": {
+              "max_principal_cos": 0.3793,
+              "mean_principal_cos": 0.1696,
+              "random_null_max_cos": 0.0942
+            }
+          },
+          "t3_time_reversal_mirror_twin": {
+            "dir_acc_mean_pooled": 1.0,
+            "dir_acc_temporal_diff": 1.0,
+            "cls6_acc_mean_pooled": 1.0,
+            "cls6_acc_temporal_diff": 0.9896
+          },
+          "t4_strange_silent_center_and_gay_undershoot": {
+            "mean_only_base_M": {
+              "full_acc": 1.0,
+              "strange_silent_center_zs_acc": 0.5104,
+              "static_center_only_zs_acc": 0.6562,
+              "gay_undershoot_zs_acc": 0.9583
+            },
+            "phase_space_M_plus_TM": {
+              "full_acc": 0.9896,
+              "strange_silent_center_zs_acc": 0.5312,
+              "static_center_only_zs_acc": 0.8438,
+              "gay_undershoot_zs_acc": 0.9167
+            }
+          }
+        },
+        "10": {
+          "dim": 768,
+          "t1_factorial": {
+            "dct0_mean_acc": 0.9722,
+            "dct1_mean_acc": 0.9792,
+            "dct1_diff_acc": 0.9931,
+            "subspace_cos_dct0_vs_dct1": {
+              "max_principal_cos": 0.2867,
+              "mean_principal_cos": 0.1927,
+              "random_null_max_cos": 0.0942
+            },
+            "erase_dct0_keep_dct1": {
+              "erase_acc_before": 0.9722,
+              "erase_acc_after_proj": 0.3403,
+              "target_acc_before": 0.9792,
+              "target_acc_after_erasure": 0.9792
+            },
+            "erase_dct1_keep_dct0": {
+              "erase_acc_before": 0.9792,
+              "erase_acc_after_proj": 0.3125,
+              "target_acc_before": 0.9722,
+              "target_acc_after_erasure": 0.9722
+            }
+          },
+          "t2_curvature": {
+            "dct2_mean_acc": 1.0,
+            "subspace_cos_dct0_vs_dct2": {
+              "max_principal_cos": 0.1993,
+              "mean_principal_cos": 0.1184,
+              "random_null_max_cos": 0.0942
+            },
+            "subspace_cos_dct1_vs_dct2": {
+              "max_principal_cos": 0.3797,
+              "mean_principal_cos": 0.1445,
+              "random_null_max_cos": 0.0942
+            }
+          },
+          "t3_time_reversal_mirror_twin": {
+            "dir_acc_mean_pooled": 1.0,
+            "dir_acc_temporal_diff": 1.0,
+            "cls6_acc_mean_pooled": 1.0,
+            "cls6_acc_temporal_diff": 0.9896
+          },
+          "t4_strange_silent_center_and_gay_undershoot": {
+            "mean_only_base_M": {
+              "full_acc": 0.9688,
+              "strange_silent_center_zs_acc": 0.5208,
+              "static_center_only_zs_acc": 0.6562,
+              "gay_undershoot_zs_acc": 0.875
+            },
+            "phase_space_M_plus_TM": {
+              "full_acc": 0.9688,
+              "strange_silent_center_zs_acc": 0.5417,
+              "static_center_only_zs_acc": 0.7604,
+              "gay_undershoot_zs_acc": 0.8333
+            }
+          }
+        },
+        "12": {
+          "dim": 768,
+          "t1_factorial": {
+            "dct0_mean_acc": 0.9375,
+            "dct1_mean_acc": 0.9931,
+            "dct1_diff_acc": 1.0,
+            "subspace_cos_dct0_vs_dct1": {
+              "max_principal_cos": 0.2931,
+              "mean_principal_cos": 0.2012,
+              "random_null_max_cos": 0.0942
+            },
+            "erase_dct0_keep_dct1": {
+              "erase_acc_before": 0.9375,
+              "erase_acc_after_proj": 0.2986,
+              "target_acc_before": 0.9931,
+              "target_acc_after_erasure": 0.9792
+            },
+            "erase_dct1_keep_dct0": {
+              "erase_acc_before": 0.9931,
+              "erase_acc_after_proj": 0.5417,
+              "target_acc_before": 0.9375,
+              "target_acc_after_erasure": 0.9444
+            }
+          },
+          "t2_curvature": {
+            "dct2_mean_acc": 1.0,
+            "subspace_cos_dct0_vs_dct2": {
+              "max_principal_cos": 0.1934,
+              "mean_principal_cos": 0.1282,
+              "random_null_max_cos": 0.0942
+            },
+            "subspace_cos_dct1_vs_dct2": {
+              "max_principal_cos": 0.3811,
+              "mean_principal_cos": 0.1547,
+              "random_null_max_cos": 0.0942
+            }
+          },
+          "t3_time_reversal_mirror_twin": {
+            "dir_acc_mean_pooled": 1.0,
+            "dir_acc_temporal_diff": 1.0,
+            "cls6_acc_mean_pooled": 1.0,
+            "cls6_acc_temporal_diff": 1.0
+          },
+          "t4_strange_silent_center_and_gay_undershoot": {
+            "mean_only_base_M": {
+              "full_acc": 0.9583,
+              "strange_silent_center_zs_acc": 0.6875,
+              "static_center_only_zs_acc": 0.75,
+              "gay_undershoot_zs_acc": 0.875
+            },
+            "phase_space_M_plus_TM": {
+              "full_acc": 0.9583,
+              "strange_silent_center_zs_acc": 0.6771,
+              "static_center_only_zs_acc": 0.8646,
+              "gay_undershoot_zs_acc": 0.8333
+            }
+          }
+        }
+      }
+    }
+  },
+  "elapsed_s": 29.37,
+  "certifies_zero_unknowns": false
+}
